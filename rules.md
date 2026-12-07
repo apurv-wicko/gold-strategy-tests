@@ -28,6 +28,86 @@ Variations tested:
 - `stop-buffer-10atr`: Stop 10% of the typical daily move beyond the touch candle
 - `trend-20`: 20 candles clear of the line before the touch, not 10
 
+## ABCD pattern (textbook)
+
+Strategy id: `abcd-pattern`. Gold (XAUUSD), 5m candles. Entry: limit order that fills the first minute price touches it. Full page: https://wicko.ai/strategies/abcd-pattern/
+
+On 5-minute candles, find a swing high A, a swing low B, then a lower swing high C that retraces 61.8% to 78.6% of AB (3 candles each side for every swing). Once C is confirmed, place a limit buy at D, where the CD leg equals AB, valid 2 hours and cancelled if price goes back above C first. Stop 27.2% of AB below D, target 2x the risk. Bearish patterns are traded short the same way. Closed after 4 hours if neither is hit.
+
+Public sources for the rules:
+
+- https://www.tmgm.com/en/academy/trading-academy/abcd-pattern
+- https://www.tradingview.com/chart/GBPUSD/huShnYpe-How-to-Trade-the-AB-CD-Pattern/
+
+Variations tested:
+
+- `target-1r`: Target 1x risk
+- `target-3r`: Target 3x risk
+- `min-stop-5atr`: Skip patterns with a stop under 5% of the typical daily move
+- `min-stop-10atr`: Skip patterns with a stop under 10% of the typical daily move
+- `trend-1h-200ema`: Only trade with the 1-hour 200 EMA trend
+- `bc-382-886`: Accept a BC pullback of 38.2% to 88.6% of AB
+- `cd-1272`: D where CD is 127.2% of AB
+- `stop-1618`: Stop where CD would be 161.8% of AB
+- `fill-4h`: Order live for 4 hours
+- `swing-5`: Swings need 5 candles each side
+- `tf-1m`: 1-minute candles
+- `tf-15m`: 15-minute candles
+
+## ADX trend breakout (textbook)
+
+Strategy id: `adx-trend`. Gold (XAUUSD), 5m candles. Entry: market order at the open of the next minute after the setup forms. Full page: https://wicko.ai/strategies/adx-trend/
+
+On 5-minute candles with the 14-period ADX and its two direction lines: when ADX is above 25 and the +DI line crosses above the -DI line, buy at the next open. Stop at the low of the candle where the lines crossed, target 2x the risk, closed after 4 hours if neither is hit. Sells are the mirror image.
+
+Public sources for the rules:
+
+- https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-indicators/average-directional-index-adx
+- https://capital.com/en-gb/learn/technical-analysis/directional-indicators
+- https://en.wikipedia.org/wiki/Average_directional_movement_index
+
+Variations tested:
+
+- `target-1r`: Target 1x risk
+- `target-3r`: Target 3x risk
+- `min-stop-5atr`: Skip signals with a stop under 5% of the typical daily move
+- `min-stop-10atr`: Skip signals with a stop under 10% of the typical daily move
+- `trend-1h-200ema`: Only trade with the 1-hour 200 EMA trend
+- `tf-1m`: 1-minute candles
+- `tf-15m`: 15-minute candles
+- `tf-1h`: 1-hour candles
+- `adx-20`: ADX over 20 instead of 25
+- `no-adx`: No ADX rule: take every DI cross
+- `adx-rising`: ADX must also be rising on the signal candle
+- `adx-cross`: Enter when ADX climbs through 25 with the DI lines already crossed
+- `stop-last10`: Stop at the low (high) of the last 10 candles
+
+## Aroon crossover (textbook)
+
+Strategy id: `aroon-crossover`. Gold (XAUUSD), 5m candles. Entry: market order at the open of the next minute after the setup forms. Full page: https://wicko.ai/strategies/aroon-crossover/
+
+On 5-minute candles with the 25-period Aroon: buy at the next open when Aroon Up closes above Aroon Down after being at or below it, sell short on the mirror cross. The textbook signal has no stop, so the stop is the lowest low (highest high for shorts) since the previous opposite cross. Target 2x the risk. Closed after 4 hours if neither is hit.
+
+Public sources for the rules:
+
+- https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-indicators/aroon
+- https://www.investopedia.com/terms/a/aroon.asp
+- https://www.tradingview.com/support/solutions/43000501801-aroon/
+
+Variations tested:
+
+- `target-1r`: Target 1x risk
+- `target-3r`: Target 3x risk
+- `min-stop-5atr`: Skip setups with a stop under 5% of the typical daily move
+- `min-stop-10atr`: Skip setups with a stop under 10% of the typical daily move
+- `trend-1h-200ema`: Only trade with the 1-hour 200 EMA trend
+- `tf-1m`: 1-minute candles
+- `tf-15m`: 15-minute candles
+- `tf-1h`: 1-hour candles
+- `length-14`: Shorter 14-period Aroon
+- `strong-70-30`: Only crosses with the leading line at 70+ and the other at 30 or less
+- `stop-last10`: Stop at the low (high) of the last 10 candles
+
 ## Asian range breakout
 
 Strategy id: `asian-range-breakout`. Gold (XAUUSD), 5m candles. Entry: stop order that waits beyond a price level and fills the first minute price touches it. Full page: https://wicko.ai/strategies/asian-range-breakout/
@@ -55,6 +135,33 @@ Variations tested:
 - `range-23-03`: Asian range 23:00 to 03:00 UTC
 - `tf-1m`: 1-minute candles (48-minute time limit)
 - `tf-15m`: 15-minute candles (12-hour time limit)
+
+## Awesome Oscillator (textbook)
+
+Strategy id: `awesome-oscillator`. Gold (XAUUSD), 5m candles. Entry: market order at the open of the next minute after the setup forms. Full page: https://wicko.ai/strategies/awesome-oscillator/
+
+On 5-minute candles with Bill Williams' Awesome Oscillator (the 5-candle average of each candle's midpoint minus the 34-candle average): buy at the next open when it crosses above zero, sell short when it crosses below. The textbook signal has no stop, so the stop is the most common public one: the lowest low (highest high for shorts) of the last 10 candles. Target 2x the risk. Closed after 4 hours if neither is hit.
+
+Public sources for the rules:
+
+- https://www.tradingview.com/support/solutions/43000501826-awesome-oscillator-ao/
+- https://www.metatrader5.com/en/terminal/help/indicators/bw_indicators/awesome
+- https://www.ig.com/en/trading-strategies/a-traders-guide-to-using-the-awesome-oscillator-200130
+
+Variations tested:
+
+- `target-1r`: Target 1x risk
+- `target-3r`: Target 3x risk
+- `min-stop-5atr`: Skip setups with a stop under 5% of the typical daily move
+- `min-stop-10atr`: Skip setups with a stop under 10% of the typical daily move
+- `trend-1h-200ema`: Only trade with the 1-hour 200 EMA trend
+- `saucer`: Trade only the saucer signal
+- `both`: Trade the zero cross and the saucer
+- `stop-last5`: Stop at the low (high) of the last 5 candles
+- `stop-last20`: Stop at the low (high) of the last 20 candles
+- `tf-1m`: 1-minute candles
+- `tf-15m`: 15-minute candles
+- `tf-1h`: 1-hour candles
 
 ## Bollinger band bounce (textbook)
 
@@ -84,6 +191,65 @@ Variations tested:
 - `stop-buffer-10atr`: Stop 10% of the typical daily move beyond the outside candle
 - `time-limit-8`: Close after 8 candles (40 minutes) instead of 48
 
+## Bollinger band breakout
+
+Strategy id: `bollinger-band-breakout`. Gold (XAUUSD), 5m candles. Entry: market order at the open of the next minute after the setup forms. Full page: https://wicko.ai/strategies/bollinger-band-breakout/
+
+On 5-minute candles with 20-period, 2 standard deviation Bollinger bands, buy at the next open when a candle closes above the upper band, and sell short when one closes below the lower band. Only the first close outside counts. Stop at the middle band, target 2x the risk, closed after 4 hours if neither is hit.
+
+Public sources for the rules:
+
+- https://www.bollingerbands.com/bollinger-band-rules
+- https://en.wikipedia.org/wiki/Bollinger_Bands
+- https://www.oreilly.com/library/view/mechanical-trading-systems/9780471730972/chapter03-sec014.html
+- https://www.tradingview.com/script/EBlgYNEe-Bollinger-Band-Breakout/
+
+Variations tested:
+
+- `target-1r`: Target 1x risk
+- `target-3r`: Target 3x risk
+- `min-stop-5atr`: Skip setups with a stop under 5% of the typical daily move
+- `min-stop-10atr`: Skip setups with a stop under 10% of the typical daily move
+- `trend-1h-200ema`: Only trade with the 1-hour 200 EMA trend
+- `tf-1m`: 1-minute candles
+- `tf-15m`: 15-minute candles
+- `tf-1h`: 1-hour candles
+- `std-1.5`: Narrower bands: 1.5 standard deviations instead of 2
+- `std-2.5`: Wider bands: 2.5 standard deviations instead of 2
+- `second-close`: Wait for a second close outside the band
+- `stop-opposite`: Stop at the opposite band
+- `stop-candle`: Stop beyond the breakout candle
+
+## Bollinger band squeeze breakout
+
+Strategy id: `bollinger-squeeze`. Gold (XAUUSD), 5m candles. Entry: market order at the open of the next minute after the setup forms. Full page: https://wicko.ai/strategies/bollinger-squeeze/
+
+On 5-minute candles with 20-period, 2 standard deviation Bollinger bands, wait for a squeeze: the bands at their narrowest of the last 125 candles. If a candle then closes above the upper band within 10 candles, buy at the next open; if it closes below the lower band, sell short. One trade per squeeze. Stop at the middle band, target 2x the risk, closed after 4 hours if neither is hit.
+
+Public sources for the rules:
+
+- https://chartschool.stockcharts.com/table-of-contents/trading-strategies-and-models/trading-strategies/bollinger-band-squeeze
+- https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-indicators/bollinger-bandwidth
+- https://www.bollingerbands.com/bollinger-band-rules
+- https://en.wikipedia.org/wiki/Bollinger_Bands
+- https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-indicators/ttm-squeeze
+
+Variations tested:
+
+- `target-1r`: Target 1x risk
+- `target-3r`: Target 3x risk
+- `min-stop-5atr`: Skip setups with a stop under 5% of the typical daily move
+- `min-stop-10atr`: Skip setups with a stop under 10% of the typical daily move
+- `trend-1h-200ema`: Only trade with the 1-hour 200 EMA trend
+- `tf-1m`: 1-minute candles
+- `tf-15m`: 15-minute candles
+- `tf-1h`: 1-hour candles
+- `no-squeeze`: No squeeze needed: trade every fresh close outside a band
+- `keltner-squeeze`: Squeeze = bands inside the Keltner channel (the TTM squeeze)
+- `lookback-50`: Squeeze = narrowest bands of the last 50 candles instead of 125
+- `window-3`: Break must come within 3 candles of the squeeze instead of 10
+- `stop-opposite`: Stop at the opposite band
+
 ## Break and retest (textbook)
 
 Strategy id: `break-and-retest`. Gold (XAUUSD), 5m candles. Entry: market order at the open of the next minute after the setup forms. Full page: https://wicko.ai/strategies/break-and-retest/
@@ -110,6 +276,426 @@ Variations tested:
 - `tf-1m`: 1-minute candles
 - `tf-15m`: 15-minute candles
 - `tf-1h`: 1-hour candles
+
+## Break of structure (textbook)
+
+Strategy id: `break-of-structure`. Gold (XAUUSD), 5m candles. Entry: market order at the open of the next minute after the setup forms. Full page: https://wicko.ai/strategies/break-of-structure/
+
+Gold is in a trend of higher highs and higher lows (swings of 3 candles each side on 5-minute candles), and a candle closes above the latest swing high (shorts mirrored). Enter at the next open in the trend direction, stop at the latest higher low, target 2x the risk. Closed after 4 hours if neither is hit.
+
+Public sources for the rules:
+
+- https://www.luxalgo.com/library/concept/break-of-structure/
+- https://fxopen.com/blog/en/what-is-a-break-of-structure/
+- https://www.mql5.com/en/articles/15017
+- https://www.tmgm.com/en/academy/trading-academy/break-of-structure
+
+Variations tested:
+
+- `target-1r`: Target 1x risk
+- `target-3r`: Target 3x risk
+- `min-stop-5atr`: Skip stops under 5% of the typical daily move
+- `min-stop-10atr`: Skip stops under 10% of the typical daily move
+- `trend-1h-200ema`: Only trade with the 1-hour 200 EMA trend
+- `any-break`: Any close beyond the latest swing, no higher high and higher low check
+- `entry-pullback`: Limit order half way back to the swing low, live 1 hour
+- `stop-candle`: Stop at the break candle's low instead of the swing low
+- `swing-5`: Swings need 5 candles each side
+- `tf-1m`: 1-minute candles
+- `tf-15m`: 15-minute candles
+- `tf-1h`: 1-hour candles
+
+## Breaker block (textbook)
+
+Strategy id: `breaker-block`. Gold (XAUUSD), 5m candles. Entry: limit order that fills the first minute price touches it. Full page: https://wicko.ai/strategies/breaker-block/
+
+A 5-minute candle closes beyond the latest swing low or high (3 candles each side) and the last opposite candle in the 10 before it is an order block. If, within 48 candles, a candle closes back through the far side of that block, the block has failed and becomes a breaker. Limit entry at the breaker's near edge on the retest, in the new direction, valid 2 hours. Stop past the block's other edge, target 2x the risk. Closed after 4 hours if neither is hit.
+
+Public sources for the rules:
+
+- https://www.luxalgo.com/library/concept/breaker-block/
+- https://blueberrymarkets.com/market-analysis/breaker-block-trading-analyzing-institutional-price-moves
+- https://www.mql5.com/en/blogs/post/773691
+
+Variations tested:
+
+- `target-1r`: Target 1x risk
+- `target-3r`: Target 3x risk
+- `min-stop-5atr`: Skip breakers with a stop under 5% of the typical daily move
+- `min-stop-10atr`: Skip breakers with a stop under 10% of the typical daily move
+- `trend-1h-200ema`: Only trade with the 1-hour 200 EMA trend
+- `entry-mid`: Enter at the breaker's middle (the 50% level)
+- `stop-swing`: Stop past the low (high) of the failed move
+- `with-fvg`: The move through the block must leave a fair value gap
+- `structure-shift`: The failure close must also break the latest swing
+- `fail-12`: The block must fail within 12 candles
+- `fill-4h`: Order live for 4 hours
+- `tf-1m`: 1-minute candles
+- `tf-15m`: 15-minute candles
+- `tf-1h`: 1-hour candles
+
+## Camarilla pivot levels (textbook)
+
+Strategy id: `camarilla-pivots`. Gold (XAUUSD), 5m candles. Entry: market order at the open of the next minute after the setup forms. Full page: https://wicko.ai/strategies/camarilla-pivots/
+
+Camarilla levels from the previous day's high, low and close. On days that open between L3 and H3, a 5-minute candle dips to L3 and closes back above it: buy at the next open. Stop at L4, target 2x the risk, closed after 4 hours if neither is hit. Shorts are the mirror image at H3 with the stop at H4.
+
+Public sources for the rules:
+
+- https://www.luxalgo.com/library/concept/camarilla/
+- https://takeprofitapp.com/en/learn/camarilla-pivot-points
+- https://www.barchart.com/education/technical-indicators/camarilla_pivots
+
+Variations tested:
+
+- `target-1r`: Target 1x risk
+- `target-3r`: Target 3x risk
+- `target-close`: Target the previous day's close instead of 2x risk
+- `min-stop-5atr`: Skip fades with a stop under 5% of the typical daily move
+- `min-stop-10atr`: Skip fades with a stop under 10% of the typical daily move
+- `trend-1h-200ema`: Only trade with the 1-hour 200 EMA trend
+- `tf-1m`: 1-minute candles
+- `tf-15m`: 15-minute candles
+- `tf-1h`: 1-hour candles
+- `stop-candle`: Stop at the fade candle's low or high instead of L4 or H4
+- `any-open`: Take fades whatever the day opened
+- `breakout-h4l4`: Trade breakouts past H4 and L4 instead of fades at L3 and H3
+- `first-touch`: Only the first fade on each side each day
+
+## CCI strategy (textbook)
+
+Strategy id: `cci-strategy`. Gold (XAUUSD), 5m candles. Entry: market order at the open of the next minute after the setup forms. Full page: https://wicko.ai/strategies/cci-strategy/
+
+On 5-minute candles with the 20-period CCI (Commodity Channel Index): buy at the next open when CCI moves above +100, sell short when it moves below -100. The textbook signal has no stop, so the stop is the most common public one: the lowest low (highest high for shorts) of the last 20 candles. Target 2x the risk. Closed after 4 hours if neither is hit.
+
+Public sources for the rules:
+
+- https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-indicators/commodity-channel-index-cci
+- https://www.tradingview.com/support/solutions/43000502001-commodity-channel-index-cci/
+
+Variations tested:
+
+- `target-1r`: Target 1x risk
+- `target-3r`: Target 3x risk
+- `min-stop-5atr`: Skip setups with a stop under 5% of the typical daily move
+- `min-stop-10atr`: Skip setups with a stop under 10% of the typical daily move
+- `trend-1h-200ema`: Only trade with the 1-hour 200 EMA trend
+- `zero-line`: Trade every cross of the zero line instead of the 100 lines
+- `reversal`: Opposite reading: trade CCI coming back inside the 100 lines
+- `level-200`: Stricter lines: +200 and -200
+- `cci-14`: Faster CCI (14 candles)
+- `stop-last5`: Stop at the low (high) of the last 5 candles
+- `tf-1m`: 1-minute candles
+- `tf-15m`: 15-minute candles
+- `tf-1h`: 1-hour candles
+
+## Change of character (CHoCH) reversal
+
+Strategy id: `change-of-character`. Gold (XAUUSD), 5m candles. Entry: market order at the open of the next minute after the setup forms. Full page: https://wicko.ai/strategies/change-of-character/
+
+On 5-minute candles, a downtrend: the latest swing high is below the one before (a lower high) and the latest swing low is below the one before (a lower low), using swing points with 3 candles each side, counted only once confirmed. The first candle that closes above the last lower high is a change of character: buy at the next open, stop at the lowest low since that lower high, target 2x the risk. Sell on the mirror break of an uptrend's last higher low. Closed after 4 hours if neither is hit.
+
+Public sources for the rules:
+
+- https://fxopen.com/blog/en/what-is-a-change-of-character-choch-and-how-can-you-trade-it/
+- https://www.tmgm.com/en/academy/trading-academy/change-of-character-choch-in-trading
+- https://www.tradingview.com/script/ZpHqSrBK-Market-Structure-CHoCH-BOS-Fractal-LuxAlgo/
+
+Variations tested:
+
+- `target-1r`: Target 1x risk
+- `target-3r`: Target 3x risk
+- `min-stop-5atr`: Skip stops under 5% of the typical daily move
+- `min-stop-10atr`: Skip stops under 10% of the typical daily move
+- `trend-1h-200ema`: Only trade with the 1-hour 200 EMA trend
+- `wick-break`: A wick past the level counts, no close needed
+- `entry-retest`: Limit order back at the broken level, live 1 hour
+- `trend-3-swings`: Trend needs two lower highs and two lower lows in a row
+- `swing-5`: Swings need 5 candles each side
+- `tf-1m`: 1-minute candles
+- `tf-15m`: 15-minute candles
+- `tf-1h`: 1-hour candles
+
+## Cup and handle
+
+Strategy id: `cup-and-handle`. Gold (XAUUSD), 5m candles. Entry: market order at the open of the next minute after the setup forms. Full page: https://wicko.ai/strategies/cup-and-handle/
+
+On 5-minute candles, a high, a rounded U-shaped dip and a return to about the same high 1 to 5 hours later (the cup), then a small pullback that stays in the top half of the cup (the handle). When a candle closes above the cup's right high, buy at the next open, stop at the handle's low, target 2x the risk. Sell on the mirror inverted cup. Closed after 4 hours if neither is hit.
+
+Public sources for the rules:
+
+- https://chartschool.stockcharts.com/table-of-contents/chart-analysis/chart-patterns/cup-with-handle
+- https://en.wikipedia.org/wiki/Cup_and_handle
+- https://www.investopedia.com/terms/c/cupandhandle.asp
+
+Variations tested:
+
+- `target-1r`: Target 1x risk
+- `target-3r`: Target 3x risk
+- `target-measured`: Target the cup's depth above the rim (measured move)
+- `min-stop-5atr`: Skip stops under 5% of the typical daily move
+- `min-stop-10atr`: Skip stops under 10% of the typical daily move
+- `trend-1h-200ema`: Only trade with the 1-hour 200 EMA trend
+- `handle-third`: Handle stays in the top third of the cup
+- `v-allowed`: Allow V-shaped cups (no rounded-bottom rule)
+- `break-higher-rim`: Buy the break of the higher of the two rims
+- `longs-only`: Cups only, no inverted cups (longs only)
+- `tf-1m`: 1-minute candles
+- `tf-15m`: 15-minute candles
+
+## Mean reversion to daily open (textbook)
+
+Strategy id: `daily-open-reversion`. Gold (XAUUSD), 5m candles. Entry: market order at the open of the next minute after the setup forms. Full page: https://wicko.ai/strategies/daily-open-reversion/
+
+The daily open is the first price of the trading day (22:00 UTC). When a 5-minute candle closes at least half the typical daily move above it, sell at the next open to fade the move back toward the open; buy the mirror image below it. One trade per side per day. Stop at the day's high (low) so far, target 2x the risk, closed after 4 hours if neither is hit.
+
+Public sources for the rules:
+
+- https://www.tradingview.com/chart/GBPNZD/CzKedqGn-How-To-Trade-Frankfurt-London-Sessions-with-greater-success/
+- https://www.edgeful.com/blog/posts/mean-reversion-strategy
+- https://www.fxstreet.com/education/how-to-use-the-average-daily-range-when-trading-forex-201610051529
+
+Variations tested:
+
+- `target-1r`: Target 1x risk
+- `target-3r`: Target 3x risk
+- `target-open`: Target the daily open instead of 2x risk
+- `min-stop-5atr`: Skip setups with a stop under 5% of the typical daily move
+- `min-stop-10atr`: Skip setups with a stop under 10% of the typical daily move
+- `trend-1h-200ema`: Only trade with the 1-hour 200 EMA trend
+- `tf-1m`: 1-minute candles
+- `tf-15m`: 15-minute candles
+- `tf-1h`: 1-hour candles
+- `stretch-quarter`: Fade a smaller stretch: a quarter of the typical daily move
+- `stretch-full`: Fade only a full typical daily move from the open
+- `confirm-turn`: Wait for a candle that touches the line and turns back
+- `london-ny`: Only London and New York hours (07:00 to 21:00 UTC)
+- `ny-midnight-open`: Use the New York midnight open instead of the 22:00 UTC open
+
+## Darvas box breakout
+
+Strategy id: `darvas-box`. Gold (XAUUSD), 5m candles. Entry: market order at the open of the next minute after the setup forms. Full page: https://wicko.ai/strategies/darvas-box/
+
+On 5-minute candles, a Darvas box starts at a new high (above the previous 250 candles) that the next 3 candles do not beat. Its bottom is the lowest low after that, once 3 more candles hold above it. Buy at the next open when a candle closes above the box top; a close below the bottom first cancels the box. Shorts are the mirror image. Stop at the box bottom. Target 2x the risk. Closed after 4 hours if neither is hit.
+
+Public sources for the rules:
+
+- https://www.angelone.in/knowledge-center/share-market/darvas-box-strategy
+- https://www.fxstreet.com/education/darvas-box-traps-elusive-returns-201112120000
+- https://www.tradingview.com/script/SeHcB4CF-Nicolas-Darvas-Box-Breakout-Jayadev-Rana/
+- https://en.wikipedia.org/wiki/Nicolas_Darvas
+
+Variations tested:
+
+- `target-1r`: Target 1x risk
+- `target-3r`: Target 3x risk
+- `min-stop-5atr`: Skip setups with a stop under 5% of the typical daily move
+- `min-stop-10atr`: Skip setups with a stop under 10% of the typical daily move
+- `trend-1h-200ema`: Only trade with the 1-hour 200 EMA trend
+- `long-only`: Longs only (Darvas's original)
+- `no-new-high`: Box top need not be a new high
+- `confirm-5`: 5 candles to confirm the top and bottom
+- `stop-middle`: Stop at the box's middle
+- `tf-1m`: 1-minute candles
+- `tf-15m`: 15-minute candles
+- `tf-1h`: 1-hour candles
+
+## Doji reversal
+
+Strategy id: `doji-reversal`. Gold (XAUUSD), 5m candles. Entry: market order at the open of the next minute after the setup forms. Full page: https://wicko.ai/strategies/doji-reversal/
+
+On 5-minute candles, a doji is a candle whose body (open to close) is at most 10% of its range. After a fall (the candle before the doji closed below its 20-period EMA), the next candle must close above the doji's high. Buy at the next open, stop below the lower low of the two candles, target 2x the risk. Sell short on the mirror pattern (doji after a rise, next candle closing below its low). Closed after 4 hours if neither is hit.
+
+Public sources for the rules:
+
+- https://chartschool.stockcharts.com/table-of-contents/chart-analysis/candlestick-charts/introduction-to-candlesticks
+- https://thepatternsite.com/SouthernDoji.html
+- https://thepatternsite.com/NorthernDoji.html
+- https://thepatternsite.com/LongLegDoji.html
+
+Variations tested:
+
+- `target-1r`: Target 1x risk
+- `target-3r`: Target 3x risk
+- `min-stop-5atr`: Skip setups with a stop under 5% of the typical daily move
+- `min-stop-10atr`: Skip setups with a stop under 10% of the typical daily move
+- `trend-1h-200ema`: Only trade with the 1-hour 200 EMA trend
+- `confirm-close`: Looser confirmation: next candle only closes beyond the doji's close
+- `no-confirm`: No confirmation: enter right after the doji
+- `body-5`: Stricter doji: body at most 5% of the range
+- `dragonfly-gravestone`: Only dragonfly dojis for buys and gravestone dojis for sells
+- `long-legged`: Only dojis at least as tall as the average of the last 10 candles
+- `prior-trend-ema10`: Shorter prior trend: candle before beyond its 10 EMA
+- `tf-1m`: 1-minute candles
+- `tf-15m`: 15-minute candles
+- `tf-1h`: 1-hour candles
+
+## Donchian channel breakout
+
+Strategy id: `donchian-breakout`. Gold (XAUUSD), 5m candles. Entry: market order at the open of the next minute after the setup forms. Full page: https://wicko.ai/strategies/donchian-breakout/
+
+On 5-minute candles, the Donchian channel is the highest high and lowest low of the previous 20 candles. Buy at the next open when a candle closes above the channel's top, sell short when one closes below its bottom (the turtle 20-period breakout). Stop 2N away, where N is the 20-candle average true range. Target 2x the risk. Closed after 4 hours if neither is hit.
+
+Public sources for the rules:
+
+- https://trendspider.com/learning-center/richard-dennis-turtle-trading-strategy/
+- https://www.ig.com/en/trading-opportunities/turtle-trading--what-is-it-and-what-are-the-rules--180904
+- https://en.wikipedia.org/wiki/Donchian_channel
+- https://trendspider.com/learning-center/donchian-channel-trading-strategies/
+
+Variations tested:
+
+- `target-1r`: Target 1x risk
+- `target-3r`: Target 3x risk
+- `min-stop-5atr`: Skip setups with a stop under 5% of the typical daily move
+- `min-stop-10atr`: Skip setups with a stop under 10% of the typical daily move
+- `trend-1h-200ema`: Only trade with the 1-hour 200 EMA trend
+- `period-55`: 55-candle channel (turtle System 2)
+- `period-10`: 10-candle channel
+- `stop-opposite`: Stop at the other side of the channel
+- `stop-middle`: Stop at the channel's middle line
+- `skip-after-win`: Skip the next breakout after a winning one (turtle rule)
+- `tf-1m`: 1-minute candles
+- `tf-15m`: 15-minute candles
+- `tf-1h`: 1-hour candles
+
+## Double top / double bottom
+
+Strategy id: `double-top-bottom`. Gold (XAUUSD), 5m candles. Entry: market order at the open of the next minute after the setup forms. Full page: https://wicko.ai/strategies/double-top-bottom/
+
+On 5-minute candles, two swing highs at about the same price (within 20% of the pattern's height, at most 4 hours apart) with a dip between them. When a candle closes below the low of that dip (the neckline) within 2 hours, sell at the next open, stop at the higher peak, target 2x the risk. Buy on the mirror double bottom. Closed after 4 hours if neither is hit.
+
+Public sources for the rules:
+
+- https://www.babypips.com/school/double_bottom.html
+- https://en.wikipedia.org/wiki/Double_top_and_double_bottom
+- https://tastylive.com/concepts-strategies/double-top-chart-pattern
+
+Variations tested:
+
+- `target-1r`: Target 1x risk
+- `target-3r`: Target 3x risk
+- `target-measured`: Target the pattern's height below the neckline (measured move)
+- `min-stop-5atr`: Skip stops under 5% of the typical daily move
+- `min-stop-10atr`: Skip stops under 10% of the typical daily move
+- `trend-1h-200ema`: Only trade with the 1-hour 200 EMA trend
+- `stop-middle`: Stop halfway between the neckline and the peaks
+- `entry-retest`: Limit order back at the neckline after the break, live 1 hour
+- `peaks-10pct`: Peaks within 10% of the pattern's height
+- `swing-5`: Peaks need 5 candles each side
+- `depth-2x`: Dip between the peaks at least 2 average candles deep
+- `tf-1m`: 1-minute candles
+- `tf-15m`: 15-minute candles
+- `tf-1h`: 1-hour candles
+
+## Elder impulse system (textbook)
+
+Strategy id: `elder-impulse`. Gold (XAUUSD), 5m candles. Entry: market order at the open of the next minute after the setup forms. Full page: https://wicko.ai/strategies/elder-impulse/
+
+Each 5-minute candle is coloured: green when the 13-period EMA and the MACD histogram (12, 26, 9) both rose from the candle before, red when both fell, blue otherwise. Buy at the next open on the first green candle after a candle that was not green; sell short on the first red candle after one that was not red. The textbook system has no stop, so the stop is the lowest low (highest high for shorts) of the last 10 candles. Target 2x the risk. Closed after 4 hours if neither is hit.
+
+Public sources for the rules:
+
+- https://chartschool.stockcharts.com/table-of-contents/chart-analysis/chart-types/elder-impulse-system
+- https://doc.stocksharp.com/en/designer-gallery/Elder_Impulse
+- https://www.tradingview.com/script/oCbEFfpg-Indicator-Elder-Impulse-System
+
+Variations tested:
+
+- `target-1r`: Target 1x risk
+- `target-3r`: Target 3x risk
+- `min-stop-5atr`: Skip setups with a stop under 5% of the typical daily move
+- `min-stop-10atr`: Skip setups with a stop under 10% of the typical daily move
+- `trend-1h-200ema`: Only trade with the 1-hour 200 EMA trend
+- `from-red`: Only a red candle turning straight to green (and green straight to red)
+- `htf-30m`: Skip trades against the 30-minute impulse colour
+- `stop-last3`: Stop at the low (high) of the last 3 candles
+- `stop-last20`: Stop at the low (high) of the last 20 candles
+- `tf-1m`: 1-minute candles
+- `tf-15m`: 15-minute candles
+- `tf-1h`: 1-hour candles
+
+## Elder ray bull and bear power (textbook)
+
+Strategy id: `elder-ray`. Gold (XAUUSD), 5m candles. Entry: market order at the open of the next minute after the setup forms. Full page: https://wicko.ai/strategies/elder-ray/
+
+On 5-minute candles, bull power is the high minus the 13-period EMA and bear power is the low minus it. Buy at the next open when the EMA is rising and bear power is below zero but rising; sell short when the EMA is falling and bull power is above zero but falling. Only the first candle of a run counts. Stop at the lowest low (highest high for shorts) of the last 10 candles. Target 2x the risk. Closed after 4 hours if neither is hit.
+
+Public sources for the rules:
+
+- https://www.metatrader5.com/en/terminal/help/indicators/oscillators/bears
+- https://www.metatrader5.com/en/terminal/help/indicators/oscillators/bulls
+- https://incrediblecharts.com/indicators/elder_ray_index.php
+- https://capital.com/en-gb/learn/technical-analysis/elder-ray-indicator
+
+Variations tested:
+
+- `target-1r`: Target 1x risk
+- `target-3r`: Target 3x risk
+- `min-stop-5atr`: Skip setups with a stop under 5% of the typical daily move
+- `min-stop-10atr`: Skip setups with a stop under 10% of the typical daily move
+- `trend-1h-200ema`: Only trade with the 1-hour 200 EMA trend
+- `any-power`: Drop the zero rule: bear power may be above zero for longs (bull power below for shorts)
+- `rising-2`: Power must turn for 2 candles in a row
+- `ema-21`: 21-period EMA instead of 13
+- `stop-last3`: Stop at the low (high) of the last 3 candles
+- `stop-last20`: Stop at the low (high) of the last 20 candles
+- `tf-1m`: 1-minute candles
+- `tf-15m`: 15-minute candles
+- `tf-1h`: 1-hour candles
+
+## 20 EMA pullback (textbook)
+
+Strategy id: `ema-20-pullback`. Gold (XAUUSD), 5m candles. Entry: market order at the open of the next minute after the setup forms. Full page: https://wicko.ai/strategies/ema-20-pullback/
+
+On 5-minute candles, the 20 EMA is above the 50 EMA and rising. A candle dips to the 20 EMA, then one of the next 3 candles closes back above it: buy at the next open. Stop at the lowest low of the dip, target 2x the risk, closed after 4 hours if neither is hit. Cancelled if a candle closes below the 50 EMA first. Shorts are the mirror image.
+
+Public sources for the rules:
+
+- https://therighttrader.com/learn/trading-strategies/ema-pullback-strategy
+- https://www.tradingsim.com/day-trading/20-moving-average-pullback
+- https://www.kotakneo.com/stockshaala/scalping-trading-strategies/ema-pullback-scalping/
+
+Variations tested:
+
+- `target-1r`: Target 1x risk
+- `target-3r`: Target 3x risk
+- `min-stop-5atr`: Skip pullbacks with a stop under 5% of the typical daily move
+- `min-stop-10atr`: Skip pullbacks with a stop under 10% of the typical daily move
+- `trend-1h-200ema`: Only trade with the 1-hour 200 EMA trend
+- `tf-1m`: 1-minute candles
+- `tf-15m`: 15-minute candles
+- `tf-1h`: 1-hour candles
+- `ema-9`: Pull back to the 9 EMA instead of the 20
+- `confirm-break`: Trigger candle must also close beyond the previous candle's high or low
+- `stop-50ema`: Stop at the 50 EMA instead of the dip's low
+- `wait-1`: Only the very next candle can trigger, not the next 3
+
+## 9/21 EMA crossover (textbook)
+
+Strategy id: `ema-crossover-9-21`. Gold (XAUUSD), 5m candles. Entry: market order at the open of the next minute after the setup forms. Full page: https://wicko.ai/strategies/ema-crossover-9-21/
+
+On 5-minute candles: buy at the next open when the 9 EMA closes above the 21 EMA after being at or below it, sell short on the mirror cross. Stop below the lowest low (above the highest high for shorts) since the previous opposite cross, the recent swing. Target 2x the risk. Closed after 4 hours if neither is hit.
+
+Public sources for the rules:
+
+- https://crosstrade.io/learn/trading-strategies/moving-average-crossover
+- https://prathap.pages.dev/learn/9-21-ema-strategy/
+
+Variations tested:
+
+- `target-1r`: Target 1x risk
+- `target-3r`: Target 3x risk
+- `min-stop-5atr`: Skip setups with a stop under 5% of the typical daily move
+- `min-stop-10atr`: Skip setups with a stop under 10% of the typical daily move
+- `trend-1h-200ema`: Only trade with the 1-hour 200 EMA trend
+- `tf-1m`: 1-minute candles
+- `tf-15m`: 15-minute candles
+- `tf-1h`: 1-hour candles
+- `stop-atr`: Stop 1x the chart's average range beyond the 21 EMA
+- `stop-last10`: Stop at the low (high) of the last 10 candles
+- `confirm-break`: Cross candle must close beyond the last 10 candles' high (low)
+- `ema-8-21`: 8 EMA instead of 9 (the 8/21 cross)
 
 ## Engulfing candle (textbook)
 
@@ -193,6 +779,287 @@ Variations tested:
 - `tf-15m`: 15-minute candles
 - `tf-1h`: 1-hour candles
 
+## Fisher Transform cross (textbook)
+
+Strategy id: `fisher-transform`. Gold (XAUUSD), 5m candles. Entry: market order at the open of the next minute after the setup forms. Full page: https://wicko.ai/strategies/fisher-transform/
+
+On 5-minute candles with the Fisher Transform, length 9, on each candle's midpoint: buy at the next open when the Fisher line turns up through its trigger line (the previous candle's Fisher value), sell short when it turns down through it. The textbook signal has no stop, so the stop is the most common public one: the lowest low (highest high for shorts) of the last 9 candles. Target 2x the risk. Closed after 4 hours if neither is hit.
+
+Public sources for the rules:
+
+- https://www.tradingview.com/support/solutions/43000589141-fisher-transform/
+- https://www.investopedia.com/terms/f/fisher-transform.asp
+- https://c.mql5.com/3/133/Using_The_Fisher_Transform.pdf
+
+Variations tested:
+
+- `target-1r`: Target 1x risk
+- `target-3r`: Target 3x risk
+- `min-stop-5atr`: Skip setups with a stop under 5% of the typical daily move
+- `min-stop-10atr`: Skip setups with a stop under 10% of the typical daily move
+- `trend-1h-200ema`: Only trade with the 1-hour 200 EMA trend
+- `extreme-1.5`: Only crosses from beyond -1.5 or +1.5
+- `zero-cross`: Trade the Fisher line crossing zero
+- `length-20`: Slower setting: length 20
+- `stop-last3`: Stop at the low (high) of the last 3 candles
+- `tf-1m`: 1-minute candles
+- `tf-15m`: 15-minute candles
+- `tf-1h`: 1-hour candles
+
+## Bull flag / bear flag breakout
+
+Strategy id: `flag-pattern`. Gold (XAUUSD), 5m candles. Entry: market order at the open of the next minute after the setup forms. Full page: https://wicko.ai/strategies/flag-pattern/
+
+On 5-minute candles, a flagpole is a move of at least 4 average candle sizes (14-candle ATR) inside 6 candles. The flag is the next 3 to 12 candles: they must not pass the pole's end or give back more than half of the pole. Buy at the next open when a candle closes above the flag's high (bull flag), sell short when one closes below the flag's low (bear flag). Stop at the other side of the flag. Target 2x the risk. Closed after 4 hours if neither is hit.
+
+Public sources for the rules:
+
+- https://chartschool.stockcharts.com/table-of-contents/chart-analysis/chart-patterns/flag-pennant
+- https://www.ig.com/en-ch/trading-strategies/bull-flag-and-bear-flag-chart-patterns-explained-190816
+- https://www.cmcmarkets.com/en/technical-analysis/bull-flag-pattern
+
+Variations tested:
+
+- `target-1r`: Target 1x risk
+- `target-3r`: Target 3x risk
+- `min-stop-5atr`: Skip setups with a stop under 5% of the typical daily move
+- `min-stop-10atr`: Skip setups with a stop under 10% of the typical daily move
+- `trend-1h-200ema`: Only trade with the 1-hour 200 EMA trend
+- `retrace-25`: Flag may give back at most 25% of the pole
+- `break-pole`: Enter on a close beyond the pole's end, not just the flag's edge
+- `pole-3atr`: Weaker pole: at least 3 average candle sizes
+- `pole-6atr`: Stronger pole: at least 6 average candle sizes
+- `stop-flag-mid`: Stop at the middle of the flag
+- `tf-1m`: 1-minute candles
+- `tf-15m`: 15-minute candles
+- `tf-1h`: 1-hour candles
+
+## Bill Williams fractal breakout
+
+Strategy id: `fractal-breakout`. Gold (XAUUSD), 5m candles. Entry: market order at the open of the next minute after the setup forms. Full page: https://wicko.ai/strategies/fractal-breakout/
+
+On 5-minute candles, an up fractal is a candle whose high is above the two candles before and after it, and a down fractal is the mirror image with lows. Once the two later candles have closed, buy at the next open when a candle closes above the latest up fractal, sell when one closes below the latest down fractal. Stop at the latest opposite fractal, target 2x the risk, closed after 4 hours if neither is hit.
+
+Public sources for the rules:
+
+- https://www.metatrader5.com/en/terminal/help/indicators/bw_indicators/fractals
+- https://www.investopedia.com/terms/f/fractal.asp
+- https://www.tradingview.com/support/solutions/43000591663-williams-fractal/
+
+Variations tested:
+
+- `target-1r`: Target 1x risk
+- `target-3r`: Target 3x risk
+- `min-stop-5atr`: Skip setups with a stop under 5% of the typical daily move
+- `min-stop-10atr`: Skip setups with a stop under 10% of the typical daily move
+- `trend-1h-200ema`: Only trade with the 1-hour 200 EMA trend
+- `tf-1m`: 1-minute candles
+- `tf-15m`: 15-minute candles
+- `tf-1h`: 1-hour candles
+- `alligator-filter`: Only fractals outside the Alligator's teeth (Williams' own rule)
+- `wick-break`: A wick beyond the fractal is enough, no close needed
+- `stop-pattern`: Stop beyond the five candles that formed the fractal
+- `side-3`: Wider fractal: 3 candles each side instead of 2
+
+## Golden cross (textbook)
+
+Strategy id: `golden-cross`. Gold (XAUUSD), 5m candles. Entry: market order at the open of the next minute after the setup forms. Full page: https://wicko.ai/strategies/golden-cross/
+
+On 5-minute candles: buy at the next open when the 50-candle simple average of closes moves above the 200-candle simple average after being at or below it (golden cross), sell short on the mirror cross (death cross). Stop below the lowest low (above the highest high for shorts) since the previous opposite cross. Target 2x the risk. Closed after 4 hours if neither is hit.
+
+Public sources for the rules:
+
+- https://www.investopedia.com/terms/g/goldencross.asp
+- https://www.investopedia.com/terms/d/deathcross.asp
+- https://en.wikipedia.org/wiki/Moving_average_crossover
+
+Variations tested:
+
+- `target-1r`: Target 1x risk
+- `target-3r`: Target 3x risk
+- `min-stop-5atr`: Skip setups with a stop under 5% of the typical daily move
+- `min-stop-10atr`: Skip setups with a stop under 10% of the typical daily move
+- `trend-1h-200ema`: Only trade with the 1-hour 200 EMA trend
+- `tf-1m`: 1-minute candles
+- `tf-15m`: 15-minute candles
+- `tf-1h`: 1-hour candles
+- `stop-atr`: Stop 1x the chart's average range beyond the 200 average
+- `stop-last20`: Stop at the low (high) of the last 20 candles
+- `ema-50-200`: Exponential averages (50/200 EMA) instead of simple
+- `confirm-close`: Cross candle must close beyond both averages
+- `slow-rising`: 200 average must already point the trade's way
+- `hold-24h`: Time limit 288 candles (24 hours) instead of 48
+
+## Two-legged pullback, H2/L2 (textbook)
+
+Strategy id: `h2-l2-pullback`. Gold (XAUUSD), 5m candles. Entry: market order at the open of the next minute after the setup forms. Full page: https://wicko.ai/strategies/h2-l2-pullback/
+
+On 5-minute candles, the 20 EMA is rising and price pulls back in two legs: a candle goes above the previous candle's high once (High 1), price dips again, and a candle goes above the previous high a second time (High 2). Buy at the next open after that candle closes. Stop at the lowest low of the pullback, target 2x the risk, closed after 4 hours if neither is hit. Cancelled if price makes a new high first. Shorts (Low 2) are the mirror image.
+
+Public sources for the rules:
+
+- https://www.luxalgo.com/library/concept/bar-counting-h1-h2/
+- https://therighttrader.com/learn/trend-analysis/two-legged-pullback
+- https://nexusfi.com/a/strategies/two-legged-pullback-trading
+
+Variations tested:
+
+- `target-1r`: Target 1x risk
+- `target-3r`: Target 3x risk
+- `min-stop-5atr`: Skip setups with a stop under 5% of the typical daily move
+- `min-stop-10atr`: Skip setups with a stop under 10% of the typical daily move
+- `trend-1h-200ema`: Only trade with the 1-hour 200 EMA trend
+- `tf-1m`: 1-minute candles
+- `tf-15m`: 15-minute candles
+- `tf-1h`: 1-hour candles
+- `h1`: Trade the first leg (High 1 / Low 1) instead of the second
+- `no-trend`: Count legs without the rising 20 EMA rule
+- `stop-signal`: Stop beyond the signal candle instead of the pullback's extreme
+- `confirm-close`: H2 candle must close beyond the signal candle's high or low
+
+## Hammer and shooting star
+
+Strategy id: `hammer-candle`. Gold (XAUUSD), 5m candles. Entry: market order at the open of the next minute after the setup forms. Full page: https://wicko.ai/strategies/hammer-candle/
+
+On 5-minute candles, a hammer has a lower shadow at least 2x its body, almost no upper shadow (at most 10% of the range) and a body that is not zero, and the candle before it closed below its 20-period EMA, so price had been falling. The next candle must close above the hammer's high. Buy at the next open, stop below the lower low of the two candles, target 2x the risk. Sell short on the mirror pattern (shooting star after a rise, next candle closing below its low). Closed after 4 hours if neither is hit.
+
+Public sources for the rules:
+
+- https://thepatternsite.com/Hammer.html
+- https://thepatternsite.com/ShootingStar.html
+- https://chartschool.stockcharts.com/table-of-contents/chart-analysis/candlestick-charts/candlestick-bullish-reversal-patterns
+- https://chartschool.stockcharts.com/table-of-contents/chart-analysis/candlestick-charts/candlestick-bearish-reversal-patterns
+
+Variations tested:
+
+- `target-1r`: Target 1x risk
+- `target-3r`: Target 3x risk
+- `min-stop-5atr`: Skip setups with a stop under 5% of the typical daily move
+- `min-stop-10atr`: Skip setups with a stop under 10% of the typical daily move
+- `trend-1h-200ema`: Only trade with the 1-hour 200 EMA trend
+- `confirm-close`: Looser confirmation: next candle only closes beyond the hammer's close
+- `no-confirm`: No confirmation: enter right after the hammer
+- `no-prior-trend`: No prior fall or rise needed
+- `prior-trend-ema10`: Shorter prior trend: candle before beyond its 10 EMA
+- `shadow-3x`: Stricter shape: long shadow at least 3x the body
+- `other-shadow-25`: Looser shape: other shadow up to a quarter of the range
+- `tf-1m`: 1-minute candles
+- `tf-15m`: 15-minute candles
+- `tf-1h`: 1-hour candles
+
+## Harami candle (textbook)
+
+Strategy id: `harami-candle`. Gold (XAUUSD), 5m candles. Entry: market order at the open of the next minute after the setup forms. Full page: https://wicko.ai/strategies/harami-candle/
+
+On 5-minute candles: buy at the next open when a large down candle (body taller than the average of the 10 before it) that closed below its 20-period EMA is followed by a smaller up candle whose body sits inside the large candle's body, a sign the selling has stalled. Sell short on the mirror pattern after a rise. Stop beyond the low (high for shorts) of the two candles, target 2x the risk, closed after 4 hours if neither is hit.
+
+Public sources for the rules:
+
+- https://chartschool.stockcharts.com/table-of-contents/chart-analysis/candlestick-charts/candlestick-bullish-reversal-patterns
+- https://www.tradingview.com/support/solutions/43000583778
+- https://www.babypips.com/forexpedia/harami
+
+Variations tested:
+
+- `target-1r`: Target 1x risk
+- `target-3r`: Target 3x risk
+- `min-stop-5atr`: Skip setups with a stop under 5% of the typical daily move
+- `min-stop-10atr`: Skip setups with a stop under 10% of the typical daily move
+- `trend-1h-200ema`: Only trade with the 1-hour 200 EMA trend
+- `no-prior-trend`: No prior move needed (any harami pair)
+- `no-tall-rule`: First candle need not be larger than recent candles
+- `strict-inside`: Small body strictly inside, not touching the first candle's close
+- `harami-cross`: Harami cross: the small candle is a near-doji
+- `confirm-next`: Wait for the next candle to close beyond the small candle's close
+- `confirm-first-open`: Wait for the next candle to close beyond the first candle's open
+- `tf-1m`: 1-minute candles
+- `tf-15m`: 15-minute candles
+- `tf-1h`: 1-hour candles
+
+## Head and shoulders / inverse head and shoulders
+
+Strategy id: `head-and-shoulders`. Gold (XAUUSD), 5m candles. Entry: market order at the open of the next minute after the setup forms. Full page: https://wicko.ai/strategies/head-and-shoulders/
+
+On 5-minute candles, three swing highs in a row where the middle one (the head) is the highest and the two outer ones (the shoulders) are within 20% of the pattern's height of each other, all within 6 hours. The neckline runs through the lowest points between them. When a candle closes below the neckline within 2 hours of the right shoulder, sell at the next open, stop at the right shoulder, target 2x the risk. Buy on the mirror inverse head and shoulders. Closed after 4 hours if neither is hit.
+
+Public sources for the rules:
+
+- https://www.investopedia.com/terms/h/head-shoulders.asp
+- https://en.wikipedia.org/wiki/Head_and_shoulders_(chart_pattern)
+- https://www.babypips.com/learn/forex/head-and-shoulders
+
+Variations tested:
+
+- `target-1r`: Target 1x risk
+- `target-3r`: Target 3x risk
+- `target-measured`: Target the head's height below the neckline (measured move)
+- `min-stop-5atr`: Skip stops under 5% of the typical daily move
+- `min-stop-10atr`: Skip stops under 10% of the typical daily move
+- `trend-1h-200ema`: Only trade with the 1-hour 200 EMA trend
+- `stop-head`: Stop above the head instead of the right shoulder
+- `entry-retest`: Limit order back at the neckline after the break, live 1 hour
+- `neckline-flat`: Flat neckline at the lower of the two troughs
+- `shoulders-40pct`: Shoulders within 40% of the pattern's height (looser)
+- `swing-5`: Peaks need 5 candles each side
+- `tf-1m`: 1-minute candles
+- `tf-15m`: 15-minute candles
+
+## Heikin Ashi trend change (textbook)
+
+Strategy id: `heikin-ashi`. Gold (XAUUSD), 5m candles. Entry: market order at the open of the next minute after the setup forms. Full page: https://wicko.ai/strategies/heikin-ashi/
+
+On 5-minute Heikin Ashi candles (smoothed candles built from average prices), a candle turns green after a red one: buy at the next real open. Stop at the lowest real low of the red run and the flip candle, target 2x the risk, closed after 4 hours if neither is hit. Sells are the mirror image. Entries, stops and targets use real prices, never the smoothed ones.
+
+Public sources for the rules:
+
+- https://chartschool.stockcharts.com/table-of-contents/chart-analysis/chart-types/heikin-ashi
+- https://www.tradingview.com/support/solutions/43000619436-heikin-ashi/
+- https://en.wikipedia.org/wiki/Candlestick_chart
+
+Variations tested:
+
+- `target-1r`: Target 1x risk
+- `target-3r`: Target 3x risk
+- `min-stop-5atr`: Skip colour changes with a stop under 5% of the typical daily move
+- `min-stop-10atr`: Skip colour changes with a stop under 10% of the typical daily move
+- `trend-1h-200ema`: Only trade with the 1-hour 200 EMA trend
+- `tf-1m`: 1-minute candles
+- `tf-15m`: 15-minute candles
+- `tf-1h`: 1-hour candles
+- `run-3`: Only after at least 3 candles of the old colour
+- `run-5`: Only after at least 5 candles of the old colour
+- `no-wick`: Flip candle must have no wick on the losing side (a strong candle)
+- `confirm-candle`: Wait for a second candle of the new colour before entering
+- `stop-signal`: Stop at the flip candle's own low or high (tighter)
+
+## Hull moving average turn (textbook)
+
+Strategy id: `hull-ma`. Gold (XAUUSD), 5m candles. Entry: market order at the open of the next minute after the setup forms. Full page: https://wicko.ai/strategies/hull-ma/
+
+On 5-minute candles, a 20-period Hull moving average of the close: buy at the next open when it turns up after falling, sell short when it turns down after rising. Stop below the lowest low (above the highest high for shorts) since the previous opposite turn. Target 2x the risk. Closed after 4 hours if neither is hit.
+
+Public sources for the rules:
+
+- https://alanhull.com/hull-moving-average
+- https://www.fidelity.com/learning-center/trading-investing/technical-analysis/technical-indicator-guide/hull-moving-average
+- https://www.tradingview.com/support/solutions/43000589149-hull-moving-average/
+
+Variations tested:
+
+- `target-1r`: Target 1x risk
+- `target-3r`: Target 3x risk
+- `min-stop-5atr`: Skip setups with a stop under 5% of the typical daily move
+- `min-stop-10atr`: Skip setups with a stop under 10% of the typical daily move
+- `trend-1h-200ema`: Only trade with the 1-hour 200 EMA trend
+- `tf-1m`: 1-minute candles
+- `tf-15m`: 15-minute candles
+- `tf-1h`: 1-hour candles
+- `length-9`: Faster Hull average (9 candles)
+- `length-55`: Slower Hull average (55 candles)
+- `confirm-2`: Wait for a second candle in the new direction
+- `hull-trend-80`: Only trade with the slope of an 80-candle Hull average
+- `stop-last10`: Stop at the low (high) of the last 10 candles
+
 ## Ichimoku cloud breakout (textbook)
 
 Strategy id: `ichimoku-cloud`. Gold (XAUUSD), 5m candles. Entry: market order at the open of the next minute after the setup forms. Full page: https://wicko.ai/strategies/ichimoku-cloud/
@@ -220,6 +1087,34 @@ Variations tested:
 - `tf-1m`: 1-minute candles
 - `tf-15m`: 15-minute candles
 - `tf-1h`: 1-hour candles
+
+## ICT optimal trade entry (textbook)
+
+Strategy id: `ict-ote`. Gold (XAUUSD), 5m candles. Entry: limit order that fills the first minute price touches it. Full page: https://wicko.ai/strategies/ict-ote/
+
+On 5-minute candles, wait for a displacement leg: a move from a swing low to a swing high (3 candles each side) that leaves a fair value gap and breaks the swing high before it. Once the high is confirmed, place a limit buy at the 70.5% pullback of the leg (the middle of the 62% to 79% optimal trade entry zone), valid 2 hours. Stop at the swing low, target 2x the risk. Down legs are traded short the same way. Closed after 4 hours if neither is hit.
+
+Public sources for the rules:
+
+- https://www.luxalgo.com/library/concept/optimal-trade-entry/
+- https://audacity.capital/trading-guides/optimal-trade-entry/
+- https://chartinglens.com/blog/ict-optimal-trade-entry-ote
+
+Variations tested:
+
+- `target-1r`: Target 1x risk
+- `target-swing`: Target about the leg's high (2.39x risk)
+- `target-3r`: Target 3x risk
+- `min-stop-5atr`: Skip legs with a stop under 5% of the typical daily move
+- `min-stop-10atr`: Skip legs with a stop under 10% of the typical daily move
+- `trend-1h-200ema`: Only trade with the 1-hour 200 EMA trend
+- `entry-62`: Enter at the zone's 62% edge
+- `entry-79`: Enter at the zone's 79% edge
+- `no-fvg`: Leg need not leave a fair value gap
+- `no-bos`: Leg need not break the earlier swing
+- `swing-5`: Swings need 5 candles each side
+- `tf-1m`: 1-minute candles
+- `tf-15m`: 15-minute candles
 
 ## ICT silver bullet (textbook)
 
@@ -275,6 +1170,88 @@ Variations tested:
 - `tf-1h`: 1-hour candles
 - `tf-4h`: 4-hour candles
 
+## Inverse fair value gap (textbook)
+
+Strategy id: `inverse-fvg`. Gold (XAUUSD), 5m candles. Entry: limit order that fills the first minute price touches it. Full page: https://wicko.ai/strategies/inverse-fvg/
+
+Three back-to-back 5-minute candles leave a fair value gap. If, within 48 candles, a candle closes past the gap's far side (a wick does not count), the gap has failed and flips role. Limit entry at the gap's near edge on the retest, in the opposite direction to the original gap, valid 2 hours. Stop at the gap's other edge, target 2x the risk. Closed after 4 hours if neither is hit.
+
+Public sources for the rules:
+
+- https://www.luxalgo.com/library/concept/inversion-fvg/
+- https://www.mql5.com/en/articles/16659
+- https://www.equiti.com/uae-en/news/trading-ideas/inverse-fair-value-gap-ifvg-trading-guide/
+
+Variations tested:
+
+- `target-1r`: Target 1x risk
+- `target-3r`: Target 3x risk
+- `min-stop-5atr`: Skip gaps with a stop under 5% of the typical daily move
+- `min-stop-10atr`: Skip gaps with a stop under 10% of the typical daily move
+- `trend-1h-200ema`: Only trade with the 1-hour 200 EMA trend
+- `entry-mid`: Enter at the gap's middle (the 50% level)
+- `stop-swing`: Stop past the low (high) of the whole move, not the gap edge
+- `invert-12`: The gap must fail within 12 candles
+- `fill-4h`: Order live for 4 hours
+- `tf-1m`: 1-minute candles
+- `tf-15m`: 15-minute candles
+- `tf-1h`: 1-hour candles
+
+## Keltner channel breakout
+
+Strategy id: `keltner-channel-breakout`. Gold (XAUUSD), 5m candles. Entry: market order at the open of the next minute after the setup forms. Full page: https://wicko.ai/strategies/keltner-channel-breakout/
+
+On 5-minute candles, the Keltner channel's middle line is the 20-candle exponential average of closes and its outer lines sit 2 average candle ranges (ATR over 10 candles) above and below it. Buy at the next open when a candle closes above the upper line, sell short when one closes below the lower line. Stop at the middle line, target 2x the risk, closed after 4 hours if neither is hit.
+
+Public sources for the rules:
+
+- https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-overlays/keltner-channels
+- https://en.wikipedia.org/wiki/Keltner_channel
+- https://therighttrader.com/learn/indicator-strategies/keltner-channel-trading-strategy
+- https://help.tradestation.com/10_00/eng/tradestationhelp/elanalysis/signal/keltner_channel_le_signal_.htm
+
+Variations tested:
+
+- `target-1r`: Target 1x risk
+- `target-3r`: Target 3x risk
+- `min-stop-5atr`: Skip setups with a stop under 5% of the typical daily move
+- `min-stop-10atr`: Skip setups with a stop under 10% of the typical daily move
+- `trend-1h-200ema`: Only trade with the 1-hour 200 EMA trend
+- `tf-1m`: 1-minute candles
+- `tf-15m`: 15-minute candles
+- `tf-1h`: 1-hour candles
+- `mult-1.5`: Narrower channel: 1.5 ATR instead of 2
+- `mult-2.5`: Wider channel: 2.5 ATR instead of 2
+- `classic-1960`: Keltner's 1960 original: 10-candle typical price and average range
+- `stop-opposite`: Stop at the other side of the channel
+
+## Linear regression channel bounce (textbook)
+
+Strategy id: `linear-regression-channel`. Gold (XAUUSD), 5m candles. Entry: market order at the open of the next minute after the setup forms. Full page: https://wicko.ai/strategies/linear-regression-channel/
+
+On 5-minute candles, a straight line is fitted through the last 100 closes and two channel lines sit 2 standard deviations above and below it. When a candle's low touches the lower channel line and the candle closes back inside, still below the regression line, buy at the next open. Stop at that candle's low, target 2x the risk, closed after 4 hours if neither is hit. Shorts are the mirror image at the upper line.
+
+Public sources for the rules:
+
+- https://www.tradingview.com/support/solutions/43000644936/
+- https://roboforex.com/blog/education/how-to-trade-linear-regression-indicator/
+- https://www.esignal.com/publicdocs/esignal_linear.pdf
+
+Variations tested:
+
+- `target-1r`: Target 1x risk
+- `target-3r`: Target 3x risk
+- `min-stop-5atr`: Skip touches with a stop under 5% of the typical daily move
+- `min-stop-10atr`: Skip touches with a stop under 10% of the typical daily move
+- `trend-1h-200ema`: Only trade with the 1-hour 200 EMA trend
+- `tf-1m`: 1-minute candles
+- `tf-15m`: 15-minute candles
+- `tf-1h`: 1-hour candles
+- `length-50`: Line fitted through 50 closes instead of 100
+- `std-3`: Channel lines at 3 standard deviations instead of 2
+- `close-trigger`: Wait for a close outside the channel, then a close back inside
+- `with-slope`: Only buy when the line slopes up, only sell when it slopes down
+
 ## Liquidity sweep (textbook)
 
 Strategy id: `liquidity-sweep`. Gold (XAUUSD), 5m candles. Entry: market order at the open of the next minute after the setup forms. Full page: https://wicko.ai/strategies/liquidity-sweep/
@@ -326,6 +1303,62 @@ Variations tested:
 - `tf-1m`: 1-minute candles
 - `tf-15m`: 15-minute candles
 
+## Moving average envelope bounce
+
+Strategy id: `ma-envelope`. Gold (XAUUSD), 5m candles. Entry: market order at the open of the next minute after the setup forms. Full page: https://wicko.ai/strategies/ma-envelope/
+
+On 5-minute candles, the middle line is the simple average of the last 20 closes and the envelopes sit 0.3% above and below it (wide enough to hold about 95% of closes). When a candle closes below the lower envelope and the next candle closes back inside, still below the middle line, buy at the next open. Stop at the outside candle's low, target 2x the risk, closed after 4 hours if neither is hit. Shorts are the mirror image at the upper envelope.
+
+Public sources for the rules:
+
+- https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-overlays/moving-average-envelopes
+- https://en.wikipedia.org/wiki/Moving_average_envelope
+- https://trendspider.com/learning-center/envelope-indicator-basics-a-practical-guide-for-technical-traders/
+
+Variations tested:
+
+- `target-1r`: Target 1x risk
+- `target-3r`: Target 3x risk
+- `min-stop-5atr`: Skip bounces with a stop under 5% of the typical daily move
+- `min-stop-10atr`: Skip bounces with a stop under 10% of the typical daily move
+- `trend-1h-200ema`: Only trade with the 1-hour 200 EMA trend
+- `tf-1m`: 1-minute candles (same 0.3% envelope)
+- `tf-15m`: 15-minute candles (same 0.3% envelope)
+- `tf-1h`: 1-hour candles (same 0.3% envelope)
+- `width-0.2`: Narrower envelope: 0.2% instead of 0.3%
+- `width-0.5`: Wider envelope: 0.5% instead of 0.3%
+- `ema-middle`: Exponential 20-candle average as the middle line
+- `touch-entry`: Trade a wick through the envelope that closes back inside (one candle)
+- `stop-buffer-10atr`: Stop 10% of the typical daily move beyond the outside candle
+
+## Moving average ribbon pullback (textbook)
+
+Strategy id: `ma-ribbon`. Gold (XAUUSD), 5m candles. Entry: market order at the open of the next minute after the setup forms. Full page: https://wicko.ai/strategies/ma-ribbon/
+
+On 5-minute candles, the 8, 13, 21, 34 and 55 EMAs are lined up in order (8 on top for a buy). Price dips to the 21 EMA or below while the lines stay in order, then a candle closes back above the 8 EMA: buy at the next open. Stop at the low of the dip, target 2x the risk, closed after 4 hours if neither is hit. Sells are the mirror image.
+
+Public sources for the rules:
+
+- https://therighttrader.com/learn/indicator-strategies/moving-average-ribbon-trading-strategy
+- https://in.tradingview.com/script/0yiSC6Ve-Crypto-EMA-Ribbon-Buy-Sell-Signals
+- https://cn.tradingview.com/script/cDhCaA7Z-EMA-Ribbon-Convergence-Pullback-Long-Swing/
+
+Variations tested:
+
+- `target-1r`: Target 1x risk
+- `target-3r`: Target 3x risk
+- `min-stop-5atr`: Skip pullbacks with a stop under 5% of the typical daily move
+- `min-stop-10atr`: Skip pullbacks with a stop under 10% of the typical daily move
+- `trend-1h-200ema`: Only trade with the 1-hour 200 EMA trend
+- `tf-1m`: 1-minute candles
+- `tf-15m`: 15-minute candles
+- `tf-1h`: 1-hour candles
+- `pullback-13`: Shallow pullback: price only has to reach the 13 EMA
+- `pullback-55`: Deep pullback: price has to reach the 55 EMA
+- `fan`: Ribbon must be wider than 5 candles earlier
+- `stop-slow`: Stop beyond the 55 EMA when it is further than the dip's low
+- `ema200`: Only trade on the right side of the chart's 200 EMA
+
 ## MACD crossover (textbook)
 
 Strategy id: `macd-crossover`. Gold (XAUUSD), 5m candles. Entry: market order at the open of the next minute after the setup forms. Full page: https://wicko.ai/strategies/macd-crossover/
@@ -354,6 +1387,199 @@ Variations tested:
 - `tf-15m`: 15-minute candles
 - `tf-1h`: 1-hour candles
 
+## MACD divergence (textbook)
+
+Strategy id: `macd-divergence`. Gold (XAUUSD), 5m candles. Entry: market order at the open of the next minute after the setup forms. Full page: https://wicko.ai/strategies/macd-divergence/
+
+On 5-minute candles with MACD 12, 26, 9: price makes a lower swing low while the MACD line makes a higher low (bullish), or a higher swing high while the MACD line makes a lower high (bearish), with the two swings 5 to 60 candles apart. A swing needs 3 candles on each side. Enter at the next open once a candle closes beyond the highest high (lowest low) between the two swings, within 2 hours. Stop at the second swing. Target 2x the risk. Closed after 4 hours if neither is hit.
+
+Public sources for the rules:
+
+- https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-indicators/macd-moving-average-convergence-divergence-oscillator
+- https://www.tradingview.com/support/solutions/43000502344-macd-moving-average-convergence-divergence/
+- https://www.investopedia.com/terms/m/macd.asp
+
+Variations tested:
+
+- `target-1r`: Target 1x risk
+- `target-3r`: Target 3x risk
+- `min-stop-5atr`: Skip setups with a stop under 5% of the typical daily move
+- `min-stop-10atr`: Skip setups with a stop under 10% of the typical daily move
+- `trend-1h-200ema`: Only trade with the 1-hour 200 EMA trend
+- `no-confirm`: Enter as soon as the divergence shows, no waiting for a close
+- `histogram`: Use the MACD histogram instead of the MACD line
+- `zero-zone`: Bullish only below the zero line, bearish only above
+- `swing-5`: Swings need 5 candles on each side
+- `longs-only`: Bullish divergence only (longs)
+- `tf-1m`: 1-minute candles
+- `tf-15m`: 15-minute candles
+- `tf-1h`: 1-hour candles
+
+## Mitigation block (textbook)
+
+Strategy id: `mitigation-block`. Gold (XAUUSD), 5m candles. Entry: limit order that fills the first minute price touches it. Full page: https://wicko.ai/strategies/mitigation-block/
+
+On 5-minute candles (swings: 3 candles each side), price makes a swing high, a swing low, then a lower high that never takes out the first high: a failure swing. If a candle then closes below that swing low within 48 candles, the last up candle of the climb to the lower high is the mitigation block. Limit sell at the block's low on the climb back, valid 2 hours. Stop past the block's high, target 2x the risk. Closed after 4 hours if neither is hit. Longs are the mirror image.
+
+Public sources for the rules:
+
+- https://www.luxalgo.com/library/concept/mitigation-block/
+- https://tradingfinder.com/education/forex/ict-mitigation-block
+- https://www.alphaexcapital.com/smart-money-concepts/mitigation-block-ict
+
+Variations tested:
+
+- `target-1r`: Target 1x risk
+- `target-3r`: Target 3x risk
+- `min-stop-5atr`: Skip blocks with a stop under 5% of the typical daily move
+- `min-stop-10atr`: Skip blocks with a stop under 10% of the typical daily move
+- `trend-1h-200ema`: Only trade with the 1-hour 200 EMA trend
+- `entry-mid`: Enter at the block's middle (the 50% level)
+- `entry-body`: Enter at the block candle's body (its open)
+- `stop-swing`: Stop past the failed swing instead of the block
+- `break-12`: The break must come within 12 candles
+- `swing-5`: Swings need 5 candles each side
+- `fill-4h`: Order live for 4 hours
+- `tf-1m`: 1-minute candles
+- `tf-15m`: 15-minute candles
+
+## Morning star and evening star (textbook)
+
+Strategy id: `morning-evening-star`. Gold (XAUUSD), 5m candles. Entry: market order at the open of the next minute after the setup forms. Full page: https://wicko.ai/strategies/morning-evening-star/
+
+On 5-minute candles: buy at the next open after a morning star. A tall down candle (body bigger than the average of the last 10) that closed below its 20-period EMA, then a small-bodied star (at most a third of that body), then an up candle that closes at least halfway up the first candle's body. Sell short on the mirror evening star above the EMA. Stop beyond the lowest low (highest high for shorts) of the three candles, target 2x the risk, closed after 4 hours if neither is hit.
+
+Public sources for the rules:
+
+- https://thepatternsite.com/MorningStar.html
+- https://thepatternsite.com/EveningStar.html
+- https://chartschool.stockcharts.com/table-of-contents/chart-analysis/candlestick-charts/candlestick-bullish-reversal-patterns
+
+Variations tested:
+
+- `target-1r`: Target 1x risk
+- `target-3r`: Target 3x risk
+- `min-stop-5atr`: Skip setups with a stop under 5% of the typical daily move
+- `min-stop-10atr`: Skip setups with a stop under 10% of the typical daily move
+- `trend-1h-200ema`: Only trade with the 1-hour 200 EMA trend
+- `no-prior-trend`: No prior trend needed (any three-candle star)
+- `doji-star`: Star must be nearly a doji (body at most 10% of the first)
+- `star-gap`: Star's body must sit beyond the first candle's close
+- `close-full`: Third candle must close beyond the first candle's whole body
+- `confirm-next`: Wait for the next candle to close beyond the third candle
+- `tf-1m`: 1-minute candles
+- `tf-15m`: 15-minute candles
+- `tf-1h`: 1-hour candles
+
+## New York opening range breakout
+
+Strategy id: `new-york-opening-range-breakout`. Gold (XAUUSD), 5m candles. Entry: market order at the open of the next minute after the setup forms. Full page: https://wicko.ai/strategies/new-york-opening-range-breakout/
+
+Mark the high and low of the first 15 minutes after New York opens (09:30 to 09:45 New York time, following US daylight saving). In the next 3 hours, the first 5-minute candle that closes above that range is a buy and the first that closes below it is a sell, entered at the next candle's open. One trade a day. Stop at the other side of the range. Target 2x the risk. Closed after 4 hours if neither is hit.
+
+Public sources for the rules:
+
+- https://arongroups.co/forex-articles/opening-range-breakout/
+- https://www.earnforex.com/forex-strategy/orb-strategy/
+- https://in.tradingview.com/chart/XAUUSD/42Lg3Qn0-ORB-Opening-Range-Breakout
+
+Variations tested:
+
+- `target-1r`: Target 1x risk
+- `target-3r`: Target 3x risk
+- `min-stop-5atr`: Skip setups with a stop under 5% of the typical daily move
+- `min-stop-10atr`: Skip setups with a stop under 10% of the typical daily move
+- `trend-1h-200ema`: Only trade with the 1-hour 200 EMA trend
+- `range-30m`: Opening range of the first 30 minutes (09:30 to 10:00 New York)
+- `open-0800`: Opening range from 08:00 New York (the forex New York open)
+- `stop-mid`: Stop at the middle of the opening range
+- `window-1h`: Breakouts count only in the first hour after the range
+- `tf-1m`: 1-minute candles
+- `tf-15m`: 15-minute candles
+
+## NR7 breakout
+
+Strategy id: `nr7-breakout`. Gold (XAUUSD), 5m candles. Entry: market order at the open of the next minute after the setup forms. Full page: https://wicko.ai/strategies/nr7-breakout/
+
+On 5-minute candles, an NR7 candle is one whose high-to-low range is smaller than each of the 6 candles before it. Buy at the next open when a later candle closes above the NR7 candle's high, sell short when one closes below its low. Stop at the other side of the NR7 candle. Target 2x the risk. Closed after 4 hours if neither is hit.
+
+Public sources for the rules:
+
+- https://chartschool.stockcharts.com/table-of-contents/trading-strategies-and-models/trading-strategies/narrow-range-day-nr7
+- https://therighttrader.com/learn/trend-analysis/nr7
+- https://tradingsetupsreview.com/nr7-trading-strategy
+
+Variations tested:
+
+- `target-1r`: Target 1x risk
+- `target-3r`: Target 3x risk
+- `min-stop-5atr`: Skip setups with a stop under 5% of the typical daily move
+- `min-stop-10atr`: Skip setups with a stop under 10% of the typical daily move
+- `trend-1h-200ema`: Only trade with the 1-hour 200 EMA trend
+- `nr4`: NR4: narrowest of 4 candles instead of 7
+- `nr7-inside`: NR7 that is also an inside bar (NR7 ID)
+- `wait-7`: Setup expires if no breakout close within 7 candles
+- `ema20-trend`: Only when the last 7 candles sit fully on one side of the 20 EMA
+- `tf-1m`: 1-minute candles
+- `tf-15m`: 15-minute candles
+- `tf-1h`: 1-hour candles
+- `tf-4h`: 4-hour candles
+
+## New York open sweep of the London high or low (textbook)
+
+Strategy id: `ny-open-sweep`. Gold (XAUUSD), 5m candles. Entry: market order at the open of the next minute after the setup forms. Full page: https://wicko.ai/strategies/ny-open-sweep/
+
+Mark the high and low of the London session, 02:00 to 07:00 New York time. Between 07:00 and 10:00 New York, the first 5-minute candle that trades past either one is the sweep. The setup is the first candle after it that closes back inside the London range. Enter at the next open in the direction of the turn, stop beyond the sweep's extreme, target 2x the risk. One setup a day. Closed after 4 hours if neither is hit.
+
+Public sources for the rules:
+
+- https://fxnx.com/en/blog/ny-reset-sweep-strategy-unlocked
+- https://arongroups.co/forex-articles/new-york-reversal/
+- https://innercircletrader.net/tutorials/complete-ict-trading-strategy-2022/
+
+Variations tested:
+
+- `target-1r`: Target 1x risk
+- `target-3r`: Target 3x risk
+- `min-stop-5atr`: Skip setups with a stop under 5% of the typical daily move
+- `min-stop-10atr`: Skip setups with a stop under 10% of the typical daily move
+- `trend-1h-200ema`: Only trade with the 1-hour 200 EMA trend
+- `tf-1m`: 1-minute candles
+- `tf-15m`: 15-minute candles
+- `need-shift`: The close back inside must also break the last small swing
+- `entry-mid`: Limit order halfway back along the turn, live 1 hour
+- `range-overnight`: Use the whole night's range (from 20:00 New York), not only London
+- `window-0700-0800`: Only the first New York hour, 07:00 to 08:00
+- `window-0830-1100`: Window 08:30 to 11:00 New York (after the US data releases)
+
+## 1-2-3 reversal
+
+Strategy id: `one-two-three-reversal`. Gold (XAUUSD), 5m candles. Entry: market order at the open of the next minute after the setup forms. Full page: https://wicko.ai/strategies/one-two-three-reversal/
+
+On 5-minute candles, point 1 is a swing low (3 candles each side) that is the lowest low of the previous 4 hours. Price bounces to point 2 (the highest high after it), then pulls back to point 3, a higher swing low that stays above point 1, all within 4 hours. When a candle closes above point 2 within 2 hours, buy at the next open, stop at point 3, target 2x the risk. Sell on the mirror 1-2-3 top. Closed after 4 hours if neither is hit.
+
+Public sources for the rules:
+
+- https://www.luxalgo.com/library/concept/1-2-3-reversal/
+- https://research.titanfx.com/column/123-pattern
+- https://www.tradingview.com/chart/EURCAD/IQfaxnd1-1-2-3-REVERSAL-PATTERN-TREND-REVERSAL/
+
+Variations tested:
+
+- `target-1r`: Target 1x risk
+- `target-3r`: Target 3x risk
+- `target-measured`: Target point 2 plus the point 1 to point 2 distance (100% extension)
+- `min-stop-5atr`: Skip stops under 5% of the typical daily move
+- `min-stop-10atr`: Skip stops under 10% of the typical daily move
+- `trend-1h-200ema`: Only trade with the 1-hour 200 EMA trend
+- `stop-point-1`: Stop at point 1 instead of point 3
+- `entry-retest`: Limit order back at point 2 after the break, live 1 hour
+- `fib-pullback`: Point 3 must pull back 38.2% to 61.8% of the point 1 to point 2 move
+- `no-prior-fall`: Point 1 need not be a new 4-hour low
+- `swing-5`: Swings need 5 candles each side
+- `tf-1m`: 1-minute candles
+- `tf-15m`: 15-minute candles
+
 ## Order block (textbook)
 
 Strategy id: `order-block`. Gold (XAUUSD), 5m candles. Entry: limit order that fills the first minute price touches it. Full page: https://wicko.ai/strategies/order-block/
@@ -378,6 +1604,256 @@ Variations tested:
 - `with-fvg`: The move must leave a fair value gap
 - `swing-5`: Swings need 5 candles each side
 - `fill-4h`: Order live for 4 hours
+- `tf-1m`: 1-minute candles
+- `tf-15m`: 15-minute candles
+- `tf-1h`: 1-hour candles
+
+## Outside bar reversal
+
+Strategy id: `outside-bar`. Gold (XAUUSD), 5m candles. Entry: market order at the open of the next minute after the setup forms. Full page: https://wicko.ai/strategies/outside-bar/
+
+On 5-minute candles, an outside bar is a candle whose high is higher and whose low is lower than the candle before it (full ranges, bodies ignored). Buy at the next open when an outside bar closes above its open and the candle before it closed below its 20-period EMA, so there was a decline to reverse. Sell short on the mirror image above the EMA. Stop at the other end of the outside bar, target 2x the risk, closed after 4 hours if neither is hit.
+
+Public sources for the rules:
+
+- https://www.luxalgo.com/library/concept/outside-bar/
+- https://trendspider.com/learning-center/the-inside-and-outside-bars-a-traders-guide/
+
+Variations tested:
+
+- `target-1r`: Target 1x risk
+- `target-3r`: Target 3x risk
+- `min-stop-5atr`: Skip setups with a stop under 5% of the typical daily move
+- `min-stop-10atr`: Skip setups with a stop under 10% of the typical daily move
+- `trend-1h-200ema`: Only trade with the 1-hour 200 EMA trend
+- `no-prior-trend`: No decline or rise needed first (any outside bar)
+- `close-outer-third`: Outside bar must close in the outer third of its range
+- `close-beyond-prior`: Outside bar must close beyond the previous candle's high or low
+- `confirm-next`: Wait for the next candle to close beyond the outside bar
+- `tf-1m`: 1-minute candles
+- `tf-15m`: 15-minute candles
+- `tf-1h`: 1-hour candles
+- `tf-4h`: 4-hour candles
+
+## Parabolic SAR flip (textbook)
+
+Strategy id: `parabolic-sar`. Gold (XAUUSD), 5m candles. Entry: market order at the open of the next minute after the setup forms. Full page: https://wicko.ai/strategies/parabolic-sar/
+
+On 5-minute candles with the default Parabolic SAR (acceleration 0.02, step 0.02, maximum 0.20), price breaks through the dots and they flip from above price to below it: buy at the next open. Stop at the new SAR dot (the old trend's extreme), target 2x the risk, closed after 4 hours if neither is hit. Sells are the mirror image.
+
+Public sources for the rules:
+
+- https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-overlays/parabolic-sar
+- https://www.tradingview.com/support/solutions/43000502597-parabolic-sar-sar/
+- https://en.wikipedia.org/wiki/Parabolic_SAR
+
+Variations tested:
+
+- `target-1r`: Target 1x risk
+- `target-3r`: Target 3x risk
+- `min-stop-5atr`: Skip flips with a stop under 5% of the typical daily move
+- `min-stop-10atr`: Skip flips with a stop under 10% of the typical daily move
+- `trend-1h-200ema`: Only trade with the 1-hour 200 EMA trend
+- `tf-1m`: 1-minute candles
+- `tf-15m`: 15-minute candles
+- `tf-1h`: 1-hour candles
+- `af-0.01`: Acceleration 0.01 instead of 0.02 (slower dots, fewer flips)
+- `af-max-0.1`: Maximum acceleration 0.10 instead of 0.20
+- `close-confirm`: Flip only counts if the candle closes beyond the dot
+
+## Pin bar reversal
+
+Strategy id: `pin-bar-reversal`. Gold (XAUUSD), 5m candles. Entry: market order at the open of the next minute after the setup forms. Full page: https://wicko.ai/strategies/pin-bar-reversal/
+
+On 5-minute candles, a bullish pin bar has a lower tail at least two thirds of the candle's range, with the small body in the top third, and its low sticks out below the lows of the previous 10 candles. Buy at the next open, stop at the end of the tail, target 2x the risk. Sell short on the mirror pattern. Closed after 4 hours if neither is hit.
+
+Public sources for the rules:
+
+- https://www.luxalgo.com/library/concept/pin-bar/
+- https://www.dailyforex.com/forex-articles/2012/09/getting-the-right-turn-with-a-pin-bar/14639
+
+Variations tested:
+
+- `target-1r`: Target 1x risk
+- `target-3r`: Target 3x risk
+- `min-stop-5atr`: Skip setups with a stop under 5% of the typical daily move
+- `min-stop-10atr`: Skip setups with a stop under 10% of the typical daily move
+- `trend-1h-200ema`: Only trade with the 1-hour 200 EMA trend
+- `entry-break`: Enter on a break of the pin's other end (stop order, live 3 candles)
+- `tail-75`: Stricter shape: tail at least three quarters of the range
+- `wick-3x-body`: Tail also at least 3x the body
+- `stick-out-1`: Tail only needs to stick out past the previous candle
+- `no-stick-out`: No stick-out rule (any pin bar shape)
+- `tf-1m`: 1-minute candles
+- `tf-15m`: 15-minute candles
+- `tf-1h`: 1-hour candles
+
+## Daily pivot point bounce (textbook)
+
+Strategy id: `pivot-point-bounce`. Gold (XAUUSD), 5m candles. Entry: market order at the open of the next minute after the setup forms. Full page: https://wicko.ai/strategies/pivot-point-bounce/
+
+Classic daily pivot points from the previous day's high, low and close. A 5-minute candle dips to the first support level (S1) and closes back above it: buy at the next open. Stop at that candle's low, target 2x the risk, closed after 4 hours if neither is hit. Shorts are the mirror image at the first resistance level (R1).
+
+Public sources for the rules:
+
+- https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-overlays/pivot-points
+- https://www.babypips.com/learn/forex/range-trading-with-pivot-points
+- https://capital.com/en-au/learn/trading-strategies/pivot-point-trading
+
+Variations tested:
+
+- `target-1r`: Target 1x risk
+- `target-3r`: Target 3x risk
+- `target-pivot`: Target the central pivot instead of 2x risk
+- `min-stop-5atr`: Skip bounces with a stop under 5% of the typical daily move
+- `min-stop-10atr`: Skip bounces with a stop under 10% of the typical daily move
+- `trend-1h-200ema`: Only trade with the 1-hour 200 EMA trend
+- `tf-1m`: 1-minute candles
+- `tf-15m`: 15-minute candles
+- `tf-1h`: 1-hour candles
+- `levels-s2r2`: Trade the outer levels (S2 and R2) instead of S1 and R1
+- `levels-pivot`: Trade bounces off the central pivot itself
+- `first-touch`: Only the first touch of each level each day
+- `stop-next-level`: Stop beyond the next level (S2 or R2) instead of the candle
+- `london-ny`: Only London and New York hours (07:00 to 21:00 UTC)
+
+## Daily pivot point breakout (textbook)
+
+Strategy id: `pivot-point-breakout`. Gold (XAUUSD), 5m candles. Entry: market order at the open of the next minute after the setup forms. Full page: https://wicko.ai/strategies/pivot-point-breakout/
+
+Classic daily pivot points from the previous day's high, low and close. The first 5-minute candle of the day to close above the first resistance level (R1) is a buy at the next open; the first to close below the first support level (S1) is a sell. Stop at the far end of the breakout candle, target 2x the risk, closed after 4 hours if neither is hit. At most one buy and one sell a day.
+
+Public sources for the rules:
+
+- https://www.babypips.com/learn/forex/playing-the-breaks-with-pivot-points
+- https://capital.com/en-eu/learn/trading-strategies/pivot-point-trading
+- https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-overlays/pivot-points
+
+Variations tested:
+
+- `target-1r`: Target 1x risk
+- `target-3r`: Target 3x risk
+- `target-next-level`: Target the next pivot level (R2 or S2) instead of 2x risk
+- `min-stop-5atr`: Skip breakouts with a stop under 5% of the typical daily move
+- `min-stop-10atr`: Skip breakouts with a stop under 10% of the typical daily move
+- `trend-1h-200ema`: Only trade with the 1-hour 200 EMA trend
+- `tf-1m`: 1-minute candles
+- `tf-15m`: 15-minute candles
+- `tf-1h`: 1-hour candles
+- `levels-r2s2`: Trade breaks of the outer levels (R2 and S2) instead of R1 and S1
+- `levels-pivot`: Trade closes through the central pivot itself
+- `stop-pivot`: Stop at the central pivot instead of the breakout candle
+- `every-break`: Trade every fresh close through the level, not only the day's first
+- `london-ny`: Only London and New York hours (07:00 to 21:00 UTC)
+
+## Previous day high/low breakout
+
+Strategy id: `previous-day-breakout`. Gold (XAUUSD), 5m candles. Entry: market order at the open of the next minute after the setup forms. Full page: https://wicko.ai/strategies/previous-day-breakout/
+
+Mark the previous day's high and low (a day runs 22:00 to 22:00 UTC). The first 5-minute candle of the day to close above the high is a buy at the next open; the first to close below the low is a sell. Stop at the far end of the breakout candle. Target 2x the risk. Closed after 4 hours if neither is hit. At most one buy and one sell a day.
+
+Public sources for the rules:
+
+- https://in.tradingview.com/script/G3WTAmKj-US-30-Daily-Breakout-Strategy
+- https://forex.in.rs/one-rule-tradingview-strategy
+- https://in.tradingview.com/chart/TATASTEEL/ACZlgLHE-A-simple-trading-strategy-with-ways-to-improve-the-winning-edge
+- https://in.tradingview.com/chart/GOLD/AOpnhGdY-Gold-Trading-Strategy-for-18th-August-2025
+
+Variations tested:
+
+- `target-1r`: Target 1x risk
+- `target-3r`: Target 3x risk
+- `min-stop-5atr`: Skip breakouts with a stop under 5% of the typical daily move
+- `min-stop-10atr`: Skip breakouts with a stop under 10% of the typical daily move
+- `trend-1h-200ema`: Only trade with the 1-hour 200 EMA trend
+- `stop-day-mid`: Stop at the middle of the previous day's range
+- `stop-day-far`: Stop at the other side of the previous day's range
+- `every-break`: Trade every fresh close beyond the level, not only the day's first
+- `london-ny`: Only London and New York hours (07:00 to 21:00 UTC)
+- `tf-1m`: 1-minute candles
+- `tf-15m`: 15-minute candles
+- `tf-1h`: 1-hour candles
+
+## Rate of change (momentum) zero cross (textbook)
+
+Strategy id: `roc-momentum`. Gold (XAUUSD), 5m candles. Entry: market order at the open of the next minute after the setup forms. Full page: https://wicko.ai/strategies/roc-momentum/
+
+On 5-minute candles with the 12-period rate of change (this close against the close 12 candles earlier, in percent): buy at the next open when it closes above zero after being at or below it, sell short when it closes below zero after being at or above it. The textbook signal has no stop, so the stop is the lowest low (highest high for shorts) of the last 10 candles. Target 2x the risk. Closed after 4 hours if neither is hit.
+
+Public sources for the rules:
+
+- https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-indicators/rate-of-change-roc-and-momentum
+- https://www.tradingview.com/support/solutions/43000502343-rate-of-change-roc/
+- https://www.investopedia.com/terms/p/pricerateofchange.asp
+
+Variations tested:
+
+- `target-1r`: Target 1x risk
+- `target-3r`: Target 3x risk
+- `min-stop-5atr`: Skip setups with a stop under 5% of the typical daily move
+- `min-stop-10atr`: Skip setups with a stop under 10% of the typical daily move
+- `trend-1h-200ema`: Only trade with the 1-hour 200 EMA trend
+- `roc-9`: Rate of change over 9 candles (TradingView default)
+- `roc-25`: Slower rate of change over 25 candles
+- `confirm-2`: Wait for a second close on the new side of zero
+- `stop-last20`: Stop at the low (high) of the last 20 candles
+- `tf-1m`: 1-minute candles
+- `tf-15m`: 15-minute candles
+- `tf-1h`: 1-hour candles
+
+## Round number bounce (textbook)
+
+Strategy id: `round-number-bounce`. Gold (XAUUSD), 5m candles. Entry: market order at the open of the next minute after the setup forms. Full page: https://wicko.ai/strategies/round-number-bounce/
+
+On 5-minute candles, round numbers are every $10 of the gold price. The last 6 candles stayed above a round number; a candle then dips to it or through it and closes back above it: buy at the next open. Stop at that candle's low, target 2x the risk, closed after 4 hours if neither is hit. Shorts are the mirror image under a round number.
+
+Public sources for the rules:
+
+- https://fxnx.com/en/blog/xauusd-strategy-why-gold-respects-psychological-levels
+- https://www.mql5.com/en/blogs/post/775454
+- https://www.tradingview.com/script/5zL50iGH-TZ-Gold-Round-Levels-Strategy/
+- https://atas.net/exchange-trading/the-magic-of-round-numbers
+
+Variations tested:
+
+- `target-1r`: Target 1x risk
+- `target-3r`: Target 3x risk
+- `min-stop-5atr`: Skip bounces with a stop under 5% of the typical daily move
+- `min-stop-10atr`: Skip bounces with a stop under 10% of the typical daily move
+- `trend-1h-200ema`: Only trade with the 1-hour 200 EMA trend
+- `tf-1m`: 1-minute candles
+- `tf-15m`: 15-minute candles
+- `tf-1h`: 1-hour candles
+- `level-50`: Only $50 levels, not every $10
+- `level-100`: Only $100 levels, not every $10
+- `confirm-candle`: Touch candle must close in the trade's direction
+- `stop-buffer-10atr`: Stop 10% of the typical daily move beyond the touch candle
+- `clear-12`: 12 candles clear of the level before the touch, not 6
+
+## RSI 50-line cross (textbook)
+
+Strategy id: `rsi-50-cross`. Gold (XAUUSD), 5m candles. Entry: market order at the open of the next minute after the setup forms. Full page: https://wicko.ai/strategies/rsi-50-cross/
+
+On 5-minute candles with the 14-period RSI: buy at the next open when RSI closes above 50 after being at or below it, sell short when it closes below 50 after being at or above it. Stop at the lowest low (highest high for shorts) of the signal candle and the 10 before it. Target 2x the risk. Closed after 4 hours if neither is hit.
+
+Public sources for the rules:
+
+- https://therighttrader.com/learn/indicator-strategies/rsi-50-crossover
+- https://wundertrading.com/journal/en/rsi-crossover
+- https://www.luxalgo.com/library/concept/centerline-regime/
+
+Variations tested:
+
+- `target-1r`: Target 1x risk
+- `target-3r`: Target 3x risk
+- `min-stop-5atr`: Skip setups with a stop under 5% of the typical daily move
+- `min-stop-10atr`: Skip setups with a stop under 10% of the typical daily move
+- `trend-1h-200ema`: Only trade with the 1-hour 200 EMA trend
+- `confirm-2`: Wait for a second close on the new side of 50
+- `buffer-45-55`: 45 to 55 buffer zone instead of the bare 50 line
+- `rsi-7`: Faster RSI (7 candles)
+- `stop-last5`: Stop at the low (high) of the last 5 candles
+- `longs-only`: Buys only (longs)
 - `tf-1m`: 1-minute candles
 - `tf-15m`: 15-minute candles
 - `tf-1h`: 1-hour candles
@@ -411,6 +1887,91 @@ Variations tested:
 - `tf-15m`: 15-minute candles
 - `tf-1h`: 1-hour candles
 
+## RSI 30/70 reversal (textbook)
+
+Strategy id: `rsi-overbought-oversold`. Gold (XAUUSD), 5m candles. Entry: market order at the open of the next minute after the setup forms. Full page: https://wicko.ai/strategies/rsi-overbought-oversold/
+
+On 5-minute candles with the 14-period RSI: buy at the next open when RSI climbs back above 30 after being under it (oversold), sell short when it drops back below 70 after being over it (overbought). The textbook signal has no stop, so the stop is the most common public one: the lowest low (highest high for shorts) of the last 14 candles. Target 2x the risk. Closed after 4 hours if neither is hit.
+
+Public sources for the rules:
+
+- https://www.tradingview.com/support/solutions/43000502338-relative-strength-index-rsi/
+- https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-indicators/relative-strength-index-rsi
+
+Variations tested:
+
+- `target-1r`: Target 1x risk
+- `target-3r`: Target 3x risk
+- `min-stop-5atr`: Skip setups with a stop under 5% of the typical daily move
+- `min-stop-10atr`: Skip setups with a stop under 10% of the typical daily move
+- `trend-1h-200ema`: Only trade with the 1-hour 200 EMA trend
+- `enter-zone`: Enter as RSI goes under 30 (over 70), no waiting for the turn
+- `zone-20`: Stricter lines: 20 and 80
+- `rsi-7`: Faster RSI (7 candles)
+- `stop-last5`: Stop at the low (high) of the last 5 candles
+- `longs-only`: Oversold buys only (longs)
+- `tf-1m`: 1-minute candles
+- `tf-15m`: 15-minute candles
+- `tf-1h`: 1-hour candles
+
+## Stochastic crossover (textbook)
+
+Strategy id: `stochastic-crossover`. Gold (XAUUSD), 5m candles. Entry: market order at the open of the next minute after the setup forms. Full page: https://wicko.ai/strategies/stochastic-crossover/
+
+On 5-minute candles with the slow stochastic 14, 3, 3: buy at the next open when %K closes above %D after both lines were under 20 (oversold), sell short on the mirror cross after both were over 80 (overbought). The textbook signal has no stop, so the stop is the most common public one: the lowest low (highest high for shorts) of the last 14 candles. Target 2x the risk. Closed after 4 hours if neither is hit.
+
+Public sources for the rules:
+
+- https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-indicators/stochastic-oscillator-fast-slow-and-full
+- https://www.fidelity.com/learning-center/trading-investing/technical-analysis/technical-indicator-guide/slow-stochastic
+- https://www.tradingview.com/support/solutions/43000502332-stochastic-stoch/
+- https://www.oanda.com/us-en/skills-and-insights/education/trading-strategies/building-strategies/mastering-stochastic-oscillator-trading-strategies/
+
+Variations tested:
+
+- `target-1r`: Target 1x risk
+- `target-3r`: Target 3x risk
+- `min-stop-5atr`: Skip setups with a stop under 5% of the typical daily move
+- `min-stop-10atr`: Skip setups with a stop under 10% of the typical daily move
+- `trend-1h-200ema`: Only trade with the 1-hour 200 EMA trend
+- `zone-30`: Wider zones: under 30 and over 70
+- `no-zone`: Take every cross, oversold or not
+- `level-exit`: Enter when %K leaves the zone (back above 20 or below 80)
+- `fast-stoch`: Fast stochastic (14, 1, 3)
+- `stop-last5`: Stop at the low (high) of the last 5 candles
+- `tf-1m`: 1-minute candles
+- `tf-15m`: 15-minute candles
+- `tf-1h`: 1-hour candles
+
+## Stochastic RSI cross (textbook)
+
+Strategy id: `stochastic-rsi`. Gold (XAUUSD), 5m candles. Entry: market order at the open of the next minute after the setup forms. Full page: https://wicko.ai/strategies/stochastic-rsi/
+
+On 5-minute candles with the Stochastic RSI 14, 14, 3, 3 (the stochastic formula run on the 14-period RSI instead of price): buy at the next open when %K closes above %D after both lines were under 20 (oversold), sell short on the mirror cross after both were over 80 (overbought). The textbook signal has no stop, so the stop is the most common public one: the lowest low (highest high for shorts) of the last 14 candles. Target 2x the risk. Closed after 4 hours if neither is hit.
+
+Public sources for the rules:
+
+- https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-indicators/stochrsi
+- https://www.tradingview.com/support/solutions/43000502333-stochastic-rsi-stoch-rsi/
+- https://www.luxalgo.com/library/indicator/pHXGS6bW-stochastic-rsi-with-crossover-arrows/
+- https://www.fidelity.com/learning-center/trading-investing/technical-analysis/technical-indicator-guide/stochrsi
+
+Variations tested:
+
+- `target-1r`: Target 1x risk
+- `target-3r`: Target 3x risk
+- `min-stop-5atr`: Skip setups with a stop under 5% of the typical daily move
+- `min-stop-10atr`: Skip setups with a stop under 10% of the typical daily move
+- `trend-1h-200ema`: Only trade with the 1-hour 200 EMA trend
+- `zone-10`: Stricter zones: under 10 and over 90
+- `no-zone`: Take every cross, oversold or not
+- `level-exit`: Enter when %K leaves the zone (back above 20 or below 80)
+- `raw-k`: Unsmoothed %K (14, 14, 1, 3)
+- `stop-last5`: Stop at the low (high) of the last 5 candles
+- `tf-1m`: 1-minute candles
+- `tf-15m`: 15-minute candles
+- `tf-1h`: 1-hour candles
+
 ## Supertrend flip (textbook)
 
 Strategy id: `supertrend`. Gold (XAUUSD), 5m candles. Entry: market order at the open of the next minute after the setup forms. Full page: https://wicko.ai/strategies/supertrend/
@@ -437,3 +1998,316 @@ Variations tested:
 - `mult-4`: Multiplier 4 instead of 3 (wider line, fewer flips)
 - `atr-7`: ATR length 7 instead of 10
 - `confirm-candle`: Wait one candle after the flip and enter only if it holds
+
+## Three-bar reversal (textbook)
+
+Strategy id: `three-bar-reversal`. Gold (XAUUSD), 5m candles. Entry: market order at the open of the next minute after the setup forms. Full page: https://wicko.ai/strategies/three-bar-reversal/
+
+On 5-minute candles: buy at the next open after a bullish three-bar reversal. A down candle, then a candle with the lowest low of the three (no ties), then a candle that closes above that middle candle's high. Sell short on the mirror image: an up candle, a candle with the highest high, then a close below the middle candle's low. Stop just beyond the middle candle's low (high for shorts), target 2x the risk, closed after 4 hours if neither is hit.
+
+Public sources for the rules:
+
+- https://www.tradingview.com/scripts/3-bar-reversal-pattern/
+- https://www.luxalgo.com/library/concept/three-bar-reversal/
+- https://www.tradingview.com/script/ct5E4FSn/
+
+Variations tested:
+
+- `target-1r`: Target 1x risk
+- `target-3r`: Target 3x risk
+- `min-stop-5atr`: Skip setups with a stop under 5% of the typical daily move
+- `min-stop-10atr`: Skip setups with a stop under 10% of the typical daily move
+- `trend-1h-200ema`: Only trade with the 1-hour 200 EMA trend
+- `any-first-bar`: First candle can be any colour
+- `close-both`: Third candle must close beyond both earlier candles
+- `prior-decline`: First candle must close below its 20 EMA (above for shorts)
+- `confirm-next`: Wait for the next candle to close beyond the third candle's high or low
+- `tf-1m`: 1-minute candles
+- `tf-15m`: 15-minute candles
+- `tf-1h`: 1-hour candles
+
+## Three white soldiers and three black crows (textbook)
+
+Strategy id: `three-soldiers-crows`. Gold (XAUUSD), 5m candles. Entry: market order at the open of the next minute after the setup forms. Full page: https://wicko.ai/strategies/three-soldiers-crows/
+
+On 5-minute candles: buy at the next open after three white soldiers. Three up candles in a row, each closing higher than the last, each with a body bigger than the average of the 10 candles before the pattern and a close in the top quarter of its range, starting after a candle that closed below its 20-period EMA. Sell short on the mirror three black crows above the EMA. Stop beyond the lowest low (highest high for shorts) of the three candles, target 2x the risk, closed after 4 hours if neither is hit.
+
+Public sources for the rules:
+
+- https://thepatternsite.com/ThreeWhiteSoldiers.html
+- https://thepatternsite.com/ThreeBlackCrows.html
+- https://www.investopedia.com/terms/t/three_white_soldiers.asp
+- https://www.investopedia.com/terms/t/three_black_crows.asp
+
+Variations tested:
+
+- `target-1r`: Target 1x risk
+- `target-3r`: Target 3x risk
+- `min-stop-5atr`: Skip setups with a stop under 5% of the typical daily move
+- `min-stop-10atr`: Skip setups with a stop under 10% of the typical daily move
+- `trend-1h-200ema`: Only trade with the 1-hour 200 EMA trend
+- `no-prior-trend`: No earlier move needed (any three soldiers or crows)
+- `any-size`: Candles of any size (no tall-body rule)
+- `any-close`: Candles can close anywhere in their range
+- `open-inside`: Each candle must open inside the previous candle's body
+- `stop-third`: Stop beyond the third candle only
+- `entry-pullback`: Limit order at the middle of the third candle, live 12 candles
+- `tf-1m`: 1-minute candles
+- `tf-15m`: 15-minute candles
+- `tf-1h`: 1-hour candles
+
+## Triangle breakout (ascending, descending, symmetrical)
+
+Strategy id: `triangle-breakout`. Gold (XAUUSD), 5m candles. Entry: market order at the open of the next minute after the setup forms. Full page: https://wicko.ai/strategies/triangle-breakout/
+
+On 5-minute candles, the last two swing highs and last two swing lows form a triangle at most 4 hours wide: flat top and rising lows (ascending), flat bottom and falling highs (descending), or falling highs and rising lows (symmetrical). Flat means within 15% of the pattern's height. When a candle closes outside a line within 2 hours, trade that way at the next open, stop at the last swing on the other side, target 2x the risk. Closed after 4 hours if neither is hit.
+
+Public sources for the rules:
+
+- https://chartschool.stockcharts.com/table-of-contents/chart-analysis/chart-patterns/ascending-triangle
+- https://chartschool.stockcharts.com/table-of-contents/chart-analysis/chart-patterns/descending-triangle
+- https://chartschool.stockcharts.com/table-of-contents/chart-analysis/chart-patterns/symmetrical-triangle
+- https://en.wikipedia.org/wiki/Triangle_(chart_pattern)
+
+Variations tested:
+
+- `target-1r`: Target 1x risk
+- `target-3r`: Target 3x risk
+- `target-measured`: Target the triangle's height from the broken line (measured move)
+- `min-stop-5atr`: Skip stops under 5% of the typical daily move
+- `min-stop-10atr`: Skip stops under 10% of the typical daily move
+- `trend-1h-200ema`: Only trade with the 1-hour 200 EMA trend
+- `bias-textbook`: Ascending only long, descending only short
+- `only-ascending`: Ascending triangles only
+- `only-descending`: Descending triangles only
+- `only-symmetrical`: Symmetrical triangles only
+- `stop-middle`: Stop halfway between the broken line and the last swing
+- `tf-1m`: 1-minute candles
+- `tf-15m`: 15-minute candles
+- `tf-1h`: 1-hour candles
+
+## TRIX signal-line cross (textbook)
+
+Strategy id: `trix`. Gold (XAUUSD), 5m candles. Entry: market order at the open of the next minute after the setup forms. Full page: https://wicko.ai/strategies/trix/
+
+On 5-minute candles with TRIX 15 and a 9-period signal line: buy at the next open when TRIX (the 1-candle percent change of a triple-smoothed 15-period average of closes) closes above its signal line after being at or below it, sell short on the mirror cross. The textbook signal has no stop, so the stop is the lowest low (highest high for shorts) of the leg since the previous opposite cross. Target 2x the risk. Closed after 4 hours if neither is hit.
+
+Public sources for the rules:
+
+- https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-indicators/trix
+- https://www.tradingview.com/support/solutions/43000502331-trix/
+
+Variations tested:
+
+- `target-1r`: Target 1x risk
+- `target-3r`: Target 3x risk
+- `min-stop-5atr`: Skip setups with a stop under 5% of the typical daily move
+- `min-stop-10atr`: Skip setups with a stop under 10% of the typical daily move
+- `trend-1h-200ema`: Only trade with the 1-hour 200 EMA trend
+- `zero-trend`: Longs only above the zero line, shorts only below
+- `zero-reversal`: Longs only below the zero line, shorts only above
+- `stop-last10`: Stop at the low (high) of the last 10 candles
+- `settings-18-9`: Slower TRIX length 18 (TradingView default)
+- `tf-1m`: 1-minute candles
+- `tf-15m`: 15-minute candles
+- `tf-1h`: 1-hour candles
+
+## Turtle soup (false breakout)
+
+Strategy id: `turtle-soup`. Gold (XAUUSD), 5m candles. Entry: market order at the open of the next minute after the setup forms. Full page: https://wicko.ai/strategies/turtle-soup/
+
+On 5-minute candles, the old low is the lowest low of the previous 20 candles and it must be at least 4 candles old. Buy when a candle trades below the old low and closes back above it; sell short on the mirror image at the old 20-candle high. Enter at the next open, stop at the false breakout's extreme, target 2x the risk. Closed after 4 hours if neither is hit.
+
+Public sources for the rules:
+
+- https://www.luxalgo.com/library/concept/turtle-soup/
+- https://www.quantvps.com/blog/turtle-soup-trading-strategy
+- https://technical.traders.com/tradersonline/display.asp?art=2414
+
+Variations tested:
+
+- `target-1r`: Target 1x risk
+- `target-3r`: Target 3x risk
+- `min-stop-5atr`: Skip setups with a stop under 5% of the typical daily move
+- `min-stop-10atr`: Skip setups with a stop under 10% of the typical daily move
+- `trend-1h-200ema`: Only trade with the 1-hour 200 EMA trend
+- `lookback-10`: 10-candle high or low
+- `lookback-55`: 55-candle high or low
+- `any-age`: No 4-candle rule: the old high or low can be any age
+- `plus-one`: Turtle soup plus one: the reclaim comes on the next candle
+- `london-ny`: Only setups during London and New York hours
+- `tf-1m`: 1-minute candles
+- `tf-15m`: 15-minute candles
+- `tf-1h`: 1-hour candles
+
+## Tweezer top and bottom
+
+Strategy id: `tweezer-candle`. Gold (XAUUSD), 5m candles. Entry: market order at the open of the next minute after the setup forms. Full page: https://wicko.ai/strategies/tweezer-candle/
+
+On 5-minute candles: buy at the next open when a down candle that closed below its 20-period EMA is followed by an up candle with the same or nearly the same low (no further apart than 5% of the two candles' average range), a sign the same low held twice. Sell short on the mirror pattern after a rise: an up candle then a down candle with matching highs. Stop at the lower low of the two candles (higher high for shorts), target 2x the risk, closed after 4 hours if neither is hit.
+
+Public sources for the rules:
+
+- https://thepatternsite.com/TweezersBottom.html
+- https://thepatternsite.com/TweezersTop.html
+- https://alchemymarkets.com/education/candlesticks/tweezer-top/
+- https://www.strike.money/technical-analysis/tweezer-top
+
+Variations tested:
+
+- `target-1r`: Target 1x risk
+- `target-3r`: Target 3x risk
+- `min-stop-5atr`: Skip setups with a stop under 5% of the typical daily move
+- `min-stop-10atr`: Skip setups with a stop under 10% of the typical daily move
+- `trend-1h-200ema`: Only trade with the 1-hour 200 EMA trend
+- `exact-match`: The two lows (or highs) must be exactly equal
+- `loose-match`: Looser match: lows (or highs) within 15% of the average range
+- `any-colour`: The two candles can be any colour
+- `no-prior-trend`: No prior fall or rise needed
+- `tall-first`: First candle must be larger than recent candles
+- `confirm-break`: Wait for the next candle to close beyond the pair
+- `tf-1m`: 1-minute candles
+- `tf-15m`: 15-minute candles
+- `tf-1h`: 1-hour candles
+
+## Larry Williams volatility breakout
+
+Strategy id: `volatility-breakout`. Gold (XAUUSD), 5m candles. Entry: market order at the open of the next minute after the setup forms. Full page: https://wicko.ai/strategies/volatility-breakout/
+
+Each day (22:00 to 22:00 UTC) take yesterday's range, high minus low. The buy line is today's open plus half that range; the sell line is the open minus half. The first 5-minute candle of the day to close above the buy line is a buy at the next open; the first to close below the sell line is a sell. Stop at the day's open. Target 2x the risk. Closed after 4 hours if neither is hit.
+
+Public sources for the rules:
+
+- https://in.tradingview.com/script/ZHInQrDP-Larry-Williams-Volatility-Breakout-Jayadev-Rana/
+- https://www.luxalgo.com/library/concept/volatility-breakout/
+- https://www.tradingview.com/chart/TSLA/vlvAMwqN-Volatility-Breakout-Trading-Explained/
+- https://www.mql5.com/en/articles/20862
+
+Variations tested:
+
+- `target-1r`: Target 1x risk
+- `target-3r`: Target 3x risk
+- `min-stop-5atr`: Skip breakouts with a stop under 5% of the typical daily move
+- `min-stop-10atr`: Skip breakouts with a stop under 10% of the typical daily move
+- `trend-1h-200ema`: Only trade with the 1-hour 200 EMA trend
+- `k-0.3`: Lines at 0.3x yesterday's range from the open
+- `k-0.7`: Lines at 0.7x yesterday's range from the open
+- `stop-candle`: Stop at the far end of the breakout candle
+- `every-break`: Trade every fresh close beyond a line, not only the day's first
+- `long-only`: Buys only
+- `hold-12h`: Time limit 144 candles (12 hours)
+- `tf-1m`: 1-minute candles
+- `tf-15m`: 15-minute candles
+
+## Vortex indicator cross (textbook)
+
+Strategy id: `vortex-indicator`. Gold (XAUUSD), 5m candles. Entry: market order at the open of the next minute after the setup forms. Full page: https://wicko.ai/strategies/vortex-indicator/
+
+On 5-minute candles with the 14-period Vortex indicator: when the +VI line crosses above the -VI line, buy at the next open. Stop at the low of the candle where the lines crossed, target 2x the risk, closed after 4 hours if neither is hit. Sells are the mirror image.
+
+Public sources for the rules:
+
+- https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-indicators/vortex-indicator
+- https://en.wikipedia.org/wiki/Vortex_indicator
+- https://www.traders.com/Documentation/FEEDbk_docs/2010/01/TradersTips.html
+
+Variations tested:
+
+- `target-1r`: Target 1x risk
+- `target-3r`: Target 3x risk
+- `min-stop-5atr`: Skip signals with a stop under 5% of the typical daily move
+- `min-stop-10atr`: Skip signals with a stop under 10% of the typical daily move
+- `trend-1h-200ema`: Only trade with the 1-hour 200 EMA trend
+- `tf-1m`: 1-minute candles
+- `tf-15m`: 15-minute candles
+- `tf-1h`: 1-hour candles
+- `confirm-break`: Wait for a close beyond the cross candle's high (low), within 3 candles
+- `threshold`: Threshold method: +VI climbs through 1.10 with -VI under 0.90
+- `vi-above-1`: The crossing line must also be above 1
+- `length-21`: Slower Vortex: length 21 instead of 14
+- `stop-since-cross`: Stop at the low (high) since the previous opposite cross
+
+## Rising and falling wedge
+
+Strategy id: `wedge-pattern`. Gold (XAUUSD), 5m candles. Entry: market order at the open of the next minute after the setup forms. Full page: https://wicko.ai/strategies/wedge-pattern/
+
+On 5-minute candles, the last two swing highs and last two swing lows form a wedge at most 4 hours wide: both lines slope the same way and close in. A rising wedge (higher highs, higher lows, bottom line steeper) is sold when a candle closes below its bottom line; a falling wedge (lower highs, lower lows, top line steeper) is bought when a candle closes above its top line. The break must come within 2 hours; the trade opens at the next candle's open, stop at the last swing on the other side, target 2x the risk. Closed after 4 hours if neither is hit.
+
+Public sources for the rules:
+
+- https://chartschool.stockcharts.com/table-of-contents/chart-analysis/chart-patterns/rising-wedge
+- https://chartschool.stockcharts.com/table-of-contents/chart-analysis/chart-patterns/falling-wedge
+- https://en.wikipedia.org/wiki/Wedge_pattern
+
+Variations tested:
+
+- `target-1r`: Target 1x risk
+- `target-3r`: Target 3x risk
+- `target-measured`: Target the wedge's height from the broken line (measured move)
+- `min-stop-5atr`: Skip stops under 5% of the typical daily move
+- `min-stop-10atr`: Skip stops under 10% of the typical daily move
+- `trend-1h-200ema`: Only trade with the 1-hour 200 EMA trend
+- `bias-any`: Trade a break out of either side of the wedge
+- `only-rising`: Rising wedges only (sold)
+- `only-falling`: Falling wedges only (bought)
+- `stop-middle`: Stop halfway between the broken line and the last swing
+- `tf-1m`: 1-minute candles
+- `tf-15m`: 15-minute candles
+- `tf-1h`: 1-hour candles
+
+## Williams Alligator (textbook)
+
+Strategy id: `williams-alligator`. Gold (XAUUSD), 5m candles. Entry: market order at the open of the next minute after the setup forms. Full page: https://wicko.ai/strategies/williams-alligator/
+
+On 5-minute candles with Bill Williams' Alligator (smoothed averages of each candle's midpoint: jaw 13 candles drawn 8 ahead, teeth 8 drawn 5 ahead, lips 5 drawn 3 ahead): when the lines first line up with lips above teeth above jaw, buy at the next open once a candle closes above the lips. Sells are the mirror image. Stop at the jaw, target 2x the risk, closed after 4 hours if neither is hit.
+
+Public sources for the rules:
+
+- https://www.metatrader5.com/en/terminal/help/indicators/bw_indicators/alligator
+- https://www.tradingview.com/support/solutions/43000592305-williams-alligator/
+
+Variations tested:
+
+- `target-1r`: Target 1x risk
+- `target-3r`: Target 3x risk
+- `min-stop-5atr`: Skip setups with a stop under 5% of the typical daily move
+- `min-stop-10atr`: Skip setups with a stop under 10% of the typical daily move
+- `trend-1h-200ema`: Only trade with the 1-hour 200 EMA trend
+- `tf-1m`: 1-minute candles
+- `tf-15m`: 15-minute candles
+- `tf-1h`: 1-hour candles
+- `stop-swing`: Stop at the low (high) of the last 10 candles instead of the jaw
+- `ao-confirm`: Only when the Awesome Oscillator agrees (above zero for buys)
+- `no-shift`: Lines not drawn ahead (no 8, 5, 3 candle shift)
+- `no-close-confirm`: Enter as soon as the lines line up, no close beyond the lips
+
+## Williams %R reversal (textbook)
+
+Strategy id: `williams-r`. Gold (XAUUSD), 5m candles. Entry: market order at the open of the next minute after the setup forms. Full page: https://wicko.ai/strategies/williams-r/
+
+On 5-minute candles with the 14-period Williams %R: buy at the next open when %R climbs back above -80 after being under it (oversold), sell short when it drops back below -20 after being over it (overbought). The textbook signal has no firm stop, so the stop is the most common public one: the lowest low (highest high for shorts) of the last 14 candles. Target 2x the risk. Closed after 4 hours if neither is hit.
+
+Public sources for the rules:
+
+- https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-indicators/williams-r
+- https://www.tradingview.com/support/solutions/43000501985-williams-r-r/
+- https://ig.com/uk/trading-strategies/a-trader-s-guide-to-the-williams--r-indicator-200323
+- https://help.ctrader.com/indicators/built-in/oscillators/williams-pctr/
+- https://www.fidelity.com/learning-center/trading-investing/technical-analysis/technical-indicator-guide/williams-r
+
+Variations tested:
+
+- `target-1r`: Target 1x risk
+- `target-3r`: Target 3x risk
+- `min-stop-5atr`: Skip setups with a stop under 5% of the typical daily move
+- `min-stop-10atr`: Skip setups with a stop under 10% of the typical daily move
+- `trend-1h-200ema`: Only trade with the 1-hour 200 EMA trend
+- `enter-zone`: Enter as %R goes under -80 (over -20), no waiting for the turn
+- `midline-50`: Wait for %R to cross -50 after it was oversold (overbought)
+- `zone-10`: Stricter lines: -90 and -10
+- `len-10`: Shorter look-back (10 candles, Williams' original)
+- `len-28`: Longer look-back (28 candles)
+- `stop-last5`: Stop at the low (high) of the last 5 candles
+- `tf-1m`: 1-minute candles
+- `tf-15m`: 15-minute candles
+- `tf-1h`: 1-hour candles
